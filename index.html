@@ -9,12 +9,12 @@
     />
     <meta
       name="keywords"
-      content="MC Tây Phong, MC sự kiện, MC tiệc cưới, MC gala, dẫn chương trình, booking MC"
+      content="MC Tuyết Ngân, MC sự kiện, MC tiệc cưới, MC gala, dẫn chương trình, booking MC"
     />
     <meta name="author" content="MC Tây Phong" />
     <meta
       property="og:title"
-      content="MC Tây Phong — Dẫn Chương Trình &amp; Sự Kiện"
+      content="MC Tuyết Ngân — Dẫn Chương Trình &amp; Sự Kiện"
     />
     <meta
       property="og:description"
@@ -23,9 +23,9 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:url"
-      content="https://mctayphong.github.io/MCTayPhong/"
+      content="https://mctuyetngan.github.io/MCTuyetNgan/"
     />
-    <title>MC Tây Phong — Dẫn Chương Trình &amp; Sự Kiện</title>
+    <title>MC Tuyết Ngân — Dẫn Chương Trình &amp; Sự Kiện</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script
@@ -224,33 +224,32 @@
           href="#hero"
           class="font-display font-bold text-xl tracking-tight relative z-10"
         >
-          <span class="text-zinc-900 dark:text-white">MC Tây </span
-          ><span class="text-accent">Phong</span>
+          <span class="text-zinc-900 dark:text-white">MC Tuyết Ngân</span>
         </a>
 
         <ul class="hidden md:flex items-center gap-8 text-sm" role="list">
           <li>
             <a
-              href="#services"
+              href="#hero"
               class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
               :class="s==='services'?'on !text-zinc-900 dark:!text-white':''"
-              >Kinh nghiệm và thế mạnh</a
+              >Thông tin cá nhân</a
             >
           </li>
           <li>
             <a
-              href="#blog"
+              href="#services"
               class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
               :class="s==='blog'?'on !text-zinc-900 dark:!text-white':''"
-              >Phong cách & trang phục</a
+              >khách hàng và đối tác</a
             >
           </li>
           <li>
             <a
               href="#reviews"
               class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
-              :class="s==='reviews'?'on !text-zinc-900 dark:!text-white':''"
-              >Trang báo liên quan</a
+              :class="s==='blog'?'on !text-zinc-900 dark:!text-white':''"
+              >sự kiện và hội thảo</a
             >
           </li>
           <li>
@@ -258,7 +257,7 @@
               href="#work"
               class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
               :class="s==='work'?'on !text-zinc-900 dark:!text-white':''"
-              >Chương trình đã dẫn</a
+              >Sự kiện tiêu biểu</a
             >
           </li>
           <li>
@@ -266,49 +265,13 @@
               href="#contact"
               class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
               :class="s==='contact'?'on !text-zinc-900 dark:!text-white':''"
-              >Liên hệ</a
+              >Lời kết</a
             >
           </li>
         </ul>
 
         <div class="flex items-center gap-3">
           <!-- dark toggle -->
-          <button
-            @click="dark=!dark"
-            class="w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
-            :aria-label="dark?'Chế độ sáng':'Chế độ tối'"
-          >
-            <svg
-              x-show="!dark"
-              class="w-4 h-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"
-              />
-            </svg>
-            <svg
-              x-show="dark"
-              class="w-4 h-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"
-              />
-            </svg>
-          </button>
           <!-- booking -->
           <a
             <svg
@@ -385,18 +348,18 @@
         >
           <li>
             <a
-              href="#services"
+              href="#hero"
               @click="mm=false"
               class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors"
-              >Kinh nghiệm và thế mạnh</a
+              >Thông tin cá nhân</a
             >
           </li>
           <li>
             <a
-              href="#blog"
+              href="#services"
               @click="mm=false"
               class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors"
-              >Phong cách & trang phục</a
+              >khách hàng và đối tác</a
             >
           </li>
           <li>
@@ -404,7 +367,7 @@
               href="#reviews"
               @click="mm=false"
               class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors"
-              >Trang báo liên quan</a
+              >Sự kiện và hội thảo</a
             >
           </li>
           <li>
@@ -412,7 +375,7 @@
               href="#work"
               @click="mm=false"
               class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors"
-              >Chương trình đã dẫn</a
+              >Sự kiện tiêu biểu</a
             >
           </li>
           <li>
@@ -420,7 +383,7 @@
               href="#contact"
               @click="mm=false"
               class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors"
-              >Liên hệ</a
+              >Lời kết</a
             >
           </li>
         </ul>
@@ -428,119 +391,155 @@
     </header>
 
     <main>
+
+
       <!-- ═══ HERO ═══ -->
       <section
   id="hero"
-  class="relative min-h-screen flex items-center pt-16 overflow-hidden bg-gradient-to-br from-[#2b0907] via-[#4a0e0a] to-[#1a0504] text-white"
+  style="
+    background:
+      radial-gradient(ellipse at 22% 30%, rgba(212, 175, 55, 0.16), transparent 48%),
+      radial-gradient(ellipse at 82% 20%, rgba(245, 158, 11, 0.1), transparent 48%),
+      radial-gradient(circle at 50% 45%, #11100e 0%, #050507 72%, #030304 100%);
+  "
+  class="relative min-h-[82svh] md:min-h-[88vh] flex items-center pt-20 pb-12 md:py-20 overflow-hidden text-white"
 >
+  <!-- Quầng sáng spotlight mềm -->
   <div
-    class="absolute inset-0 bg-[radial-gradient(circle_at_25%_40%,rgba(245,158,11,0.18),transparent_55%),radial-gradient(circle_at_80%_30%,rgba(220,38,38,0.25),transparent_60%)] pointer-events-none"
+    class="absolute top-14 left-6 w-64 h-64 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"
     aria-hidden="true"
   ></div>
   <div
-    class="absolute -bottom-16 left-10 w-64 h-64 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="absolute top-1/3 right-10 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"
+    class="absolute bottom-14 right-6 w-72 h-72 bg-yellow-500/10 rounded-full blur-3xl pointer-events-none"
     aria-hidden="true"
   ></div>
 
-  <div class="relative z-10 max-w-6xl mx-auto px-5 py-8 md:py-16 w-full">
-    <div class="grid md:grid-cols-12 gap-6 md:gap-10 items-center">
-      <!-- CỘT TRÁI: Ảnh mở rộng chiều ngang -->
-      <div class="reveal d1 md:col-span-6 flex justify-center md:justify-start">
-        <div class="relative w-full max-w-md md:max-w-none">
+  <!-- Vệt sáng vàng sang trọng dưới chân section -->
+  <div
+    class="absolute inset-x-0 bottom-0 h-24 md:h-32 pointer-events-none overflow-hidden"
+    aria-hidden="true"
+  >
+    <div
+      class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-amber-500/20 via-amber-400/5 to-transparent"
+    ></div>
+    <div
+      class="absolute -left-10 -right-10 bottom-6 h-[2px] -rotate-2 bg-gradient-to-r from-transparent via-amber-300/85 to-transparent shadow-[0_0_16px_rgba(251,191,36,0.9)]"
+    ></div>
+    <div
+      class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-yellow-400/75 to-transparent shadow-[0_0_12px_rgba(245,158,11,0.8)]"
+    ></div>
+    <div
+      class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-amber-200/50 to-transparent"
+    ></div>
+  </div>
+
+  <!-- Nội dung chính -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 w-full">
+    <div class="grid grid-cols-12 gap-3.5 sm:gap-8 md:gap-12 items-center">
+      <!-- CỘT TRÁI: Ảnh dọc cân đối trên cả mobile & desktop -->
+      <div class="reveal d1 col-span-5 md:col-span-5 flex justify-center md:justify-end">
+        <div class="relative w-full max-w-[215px] sm:max-w-xs md:max-w-[340px]">
           <div
-            class="rounded-2xl md:rounded-3xl overflow-hidden border-2 border-amber-400/40 shadow-[0_20px_50px_rgba(0,0,0,0.65)] bg-black/30 aspect-[4/3] sm:aspect-[16/10] md:aspect-[4/3]"
+            class="rounded-2xl md:rounded-3xl overflow-hidden border border-amber-400/45 shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-black/60 aspect-[2/3] md:aspect-[3/4]"
           >
             <img
-              src="images/avata2.jpg"
-              alt="Người dẫn chương trình Tây Phong"
+              src="images/tt.jpg"
+              alt="MC Lê Thị Tuyết Ngân"
               class="w-full h-full object-cover object-top"
               loading="eager"
             />
           </div>
           <div
-            class="absolute -bottom-2.5 right-3 md:-bottom-3 md:right-4 bg-gradient-to-r from-amber-500 to-yellow-600 text-zinc-950 font-display font-bold text-[10px] md:text-xs uppercase tracking-wider px-3.5 py-1.5 md:px-4 md:py-2 rounded-full shadow-lg"
+            class="hidden md:block absolute -bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-full shadow-lg"
           >
             Nhận lịch toàn khu vực
           </div>
         </div>
       </div>
 
-      <!-- CỘT PHẢI: Tiêu đề, thông số & liên hệ -->
+      <!-- CỘT PHẢI: Thông tin cá nhân, thông số & vai trò -->
       <div
-        class="reveal d2 md:col-span-6 text-center md:text-left flex flex-col items-center md:items-start"
+        class="reveal d2 col-span-7 md:col-span-7 text-left flex flex-col items-start space-y-3 md:space-y-4"
       >
-        <p class="text-base sm:text-2xl md:text-3xl tracking-[0.18em] text-amber-200 uppercase mb-2">
-  MC
-</p>
+        <div>
+          <p
+            class="text-[11px] sm:text-sm tracking-[0.15em] md:tracking-[0.24em] text-amber-300 uppercase mb-1 md:mb-2 font-semibold"
+          >
+            Thông tin cá nhân
+          </p>
 
-        <h1
-  class="font-display font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-wide text-amber-200 uppercase leading-none drop-shadow-[0_4px_16px_rgba(245,158,11,0.35)] mb-4"
->
-  TÂY PHONG
-</h1>
+          <h1
+            class="font-display font-extrabold text-[22px] sm:text-4xl md:text-5xl lg:text-[54px] tracking-wide bg-gradient-to-r from-amber-100 via-amber-300 to-yellow-500 bg-clip-text text-transparent leading-tight drop-shadow-[0_4px_18px_rgba(245,158,11,0.25)] mb-1.5 md:mb-2"
+          >
+            Lê Thị Tuyết Ngân
+          </h1>
+
+          <p class="text-xs sm:text-base md:text-lg text-zinc-200 font-medium">
+            Chất giọng: <strong class="font-semibold text-amber-300">Miền Nam</strong>
+          </p>
+        </div>
 
         <div
-          class="inline-flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-5 px-4 py-2 md:px-5 md:py-2.5 rounded-xl md:rounded-2xl bg-black/35 border border-amber-400/30 backdrop-blur-sm mb-4 md:mb-6"
+          class="inline-flex items-center justify-start gap-3 sm:gap-5 px-3.5 py-2 md:px-5 md:py-2.5 rounded-xl md:rounded-2xl bg-white/[0.04] border border-amber-400/40 backdrop-blur-md shadow-[0_0_25px_rgba(245,158,11,0.1)]"
         >
           <span
             class="font-display font-bold text-xs sm:text-base md:text-lg tracking-wider text-white"
           >
-            HEIGHT: <span class="text-amber-300">1,70</span>
+            <span class="text-amber-300 mr-0.5">H</span> 1m58
           </span>
-          <span class="text-amber-400/60 font-bold">-</span>
+          <span class="h-3.5 md:h-4 w-[1px] bg-amber-400/40"></span>
           <span
             class="font-display font-bold text-xs sm:text-base md:text-lg tracking-wider text-white"
           >
-            WEIGHT: <span class="text-amber-300">74KG</span>
+            <span class="text-amber-300 mr-0.5">W</span> 45kg
           </span>
         </div>
 
-        <div class="space-y-2 md:space-y-3 text-xs sm:text-base md:text-lg w-full max-w-md mb-5 md:mb-8">
-          <a
-            href="mailto:tayphongevent@gmail.com"
-            class="flex items-center justify-center md:justify-start gap-2.5 md:gap-3 px-3.5 py-2 md:px-4 md:py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+        <div class="grid grid-cols-2 gap-2 md:gap-3 w-full max-w-lg pt-0.5">
+          <div
+            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-[8.5px] sm:text-xs leading-tight uppercase tracking-tight sm:tracking-wide text-center flex items-center justify-center shadow-[0_4px_15px_rgba(245,158,11,0.22)]"
           >
-            <span
-              class="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-red-600 text-white font-bold text-xs flex items-center justify-center shrink-0 shadow"
-              >M</span
-            >
-            <span class="font-medium tracking-wide text-amber-50">
-              Gmail : <strong class="font-semibold text-white">tayphongevent</strong>
-            </span>
-          </a>
-
-          <a
-            href="https://www.facebook.com/share/1Du4fcUdgt/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex items-center justify-center md:justify-start gap-2.5 md:gap-3 px-3.5 py-2 md:px-4 md:py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+            MC Hội nghị - Hội thảo
+          </div>
+          <div
+            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-[8.5px] sm:text-xs leading-tight uppercase tracking-tight sm:tracking-wide text-center flex items-center justify-center shadow-[0_4px_15px_rgba(245,158,11,0.22)]"
           >
-            <span
-              class="w-7 h-7 md:w-8 md:h-8 rounded-lg bg-sky-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow"
-              >f</span
-            >
-            <span class="font-medium tracking-wide text-amber-50">
-              FB : <strong class="font-semibold text-white">Phong Mien Tay</strong>
-            </span>
-          </a>
+            Show Host
+          </div>
+          <div
+            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-[8.5px] sm:text-xs leading-tight uppercase tracking-tight sm:tracking-wide text-center flex items-center justify-center shadow-[0_4px_15px_rgba(245,158,11,0.22)]"
+          >
+            Host Livestream
+          </div>
+          <div
+            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-[8.5px] sm:text-xs leading-tight uppercase tracking-tight sm:tracking-wide text-center flex items-center justify-center shadow-[0_4px_15px_rgba(245,158,11,0.22)]"
+          >
+            Gala - Event
+          </div>
+          <div
+            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-[8.5px] sm:text-xs leading-tight uppercase tracking-tight sm:tracking-wide text-center flex items-center justify-center shadow-[0_4px_15px_rgba(245,158,11,0.22)]"
+          >
+            Review
+          </div>
+          <div
+            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-[8.5px] sm:text-xs leading-tight uppercase tracking-tight sm:tracking-wide text-center flex items-center justify-center shadow-[0_4px_15px_rgba(245,158,11,0.22)]"
+          >
+            Giáo viên đào tạo MC nhí
+          </div>
         </div>
 
-        <div class="flex flex-wrap justify-center md:justify-start gap-2.5 md:gap-3">
+        <div class="flex flex-wrap justify-start gap-2 md:gap-3 pt-1">
           <a
             href="#services"
-            class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-semibold px-4 py-2.5 md:px-6 md:py-3 rounded-full hover:from-amber-300 hover:to-amber-400 transition-all text-xs md:text-sm shadow-lg"
+            class="inline-flex items-center justify-center bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 text-zinc-950 font-semibold px-3.5 py-2 md:px-6 md:py-3 rounded-full hover:brightness-110 transition-all text-[10px] sm:text-sm shadow-[0_8px_24px_rgba(245,158,11,0.28)]"
           >
-            Xem kinh nghiệm &amp; thế mạnh
+            Khách hàng &amp; đối tác
           </a>
           <a
             href="#work"
-            class="inline-flex items-center gap-2 border border-amber-300/40 bg-black/25 text-amber-100 font-medium px-4 py-2.5 md:px-6 md:py-3 rounded-full hover:bg-white/10 transition-colors text-xs md:text-sm"
+            class="inline-flex items-center justify-center border border-amber-400/50 bg-white/[0.04] text-amber-100 font-medium px-3.5 py-2 md:px-6 md:py-3 rounded-full hover:bg-amber-400/10 transition-colors text-[10px] sm:text-sm"
           >
-            Chương trình đã dẫn
+            Sự kiện đã dẫn
           </a>
         </div>
       </div>
@@ -549,512 +548,528 @@
 </section>
 
       <!-- ═══ SERVICES ═══ -->
-      <section id="services"
-  class="relative min-h-screen flex flex-col justify-center py-24 sm:py-28 md:py-32 overflow-hidden bg-gradient-to-br from-[#2b0907] via-[#4a0e0a] to-[#1a0504] text-white"
+     <section
+  id="services"
+  style="
+    background:
+      radial-gradient(ellipse at 78% 28%, rgba(212, 175, 55, 0.22), transparent 54%),
+      radial-gradient(ellipse at 22% 24%, rgba(245, 158, 11, 0.14), transparent 54%),
+      radial-gradient(circle at 50% 50%, #14110f 0%, #050507 76%, #030304 100%);
+  "
+  class="relative min-h-[86svh] md:min-h-[92vh] flex flex-col justify-between py-10 sm:py-20 md:py-24 overflow-hidden text-white"
 >
-  <!-- Ánh sáng cam ấm đồng bộ với phần Hero -->
+  <!-- Quầng sáng spotlight mềm -->
   <div
-    class="absolute inset-0 bg-[radial-gradient(circle_at_25%_40%,rgba(245,158,11,0.22),transparent_55%),radial-gradient(circle_at_80%_30%,rgba(234,88,12,0.25),transparent_60%)] pointer-events-none"
+    class="absolute top-12 right-6 w-72 h-72 bg-amber-400/14 rounded-full blur-3xl pointer-events-none"
     aria-hidden="true"
   ></div>
   <div
-    class="absolute -bottom-16 left-10 w-64 h-64 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="absolute top-1/3 right-10 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"
-    aria-hidden="true"
-  ></div>
-  <!-- Ánh sáng vàng ấm & bokeh sân khấu -->
-  <div
-    class="absolute inset-0 bg-[radial-gradient(circle_at_22%_45%,rgba(245,158,11,0.22),transparent_55%),radial-gradient(circle_at_80%_25%,rgba(251,191,36,0.12),transparent_60%)] pointer-events-none"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="absolute top-1/2 -left-16 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="absolute bottom-0 right-10 w-80 h-80 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"
+    class="absolute bottom-14 left-6 w-72 h-72 bg-yellow-500/12 rounded-full blur-3xl pointer-events-none"
     aria-hidden="true"
   ></div>
 
-  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 w-full">
-    <!-- Tiêu đề lớn -->
-    <div class="mb-10 sm:mb-14 md:mb-16 text-center md:text-left">
-      <p
-        class="reveal text-[11px] sm:text-xs md:text-sm font-semibold text-amber-300 tracking-[0.2em] uppercase mb-2"
-      >
-        Hồ sơ năng lực
-      </p>
-      <h2
-        class="reveal d1 font-display font-extrabold text-2xl sm:text-4xl md:text-5xl uppercase tracking-wide bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 bg-clip-text text-transparent"
-      >
-        KINH NGHIỆM và THẾ MẠNH
-      </h2>
-    </div>
+  <!-- Hiệu ứng vệt sáng vàng sang trọng dưới chân section -->
+  <div
+    class="absolute inset-x-0 bottom-0 h-24 md:h-32 pointer-events-none overflow-hidden"
+    aria-hidden="true"
+  >
+    <div
+      class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-amber-500/20 via-amber-400/5 to-transparent"
+    ></div>
+    <div
+      class="absolute -left-10 -right-10 bottom-6 h-[2px] -rotate-2 bg-gradient-to-r from-transparent via-amber-300/85 to-transparent shadow-[0_0_16px_rgba(251,191,36,0.9)]"
+    ></div>
+    <div
+      class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-yellow-400/75 to-transparent shadow-[0_0_12px_rgba(245,158,11,0.8)]"
+    ></div>
+    <div
+      class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-amber-200/50 to-transparent"
+    ></div>
+  </div>
 
-    <!-- Bố cục 2 cột: Ảnh cao bên trái - Nội dung trải dài cân đối bên phải -->
-    <div class="grid grid-cols-12 gap-3 sm:gap-6 md:gap-10 items-stretch">
-      <!-- CỘT TRÁI: Ảnh dáng đứng cao hơn -->
-      <div class="reveal d1 col-span-5 flex flex-col">
-        <div class="w-full max-w-sm mx-auto flex-1 flex flex-col">
+  <!-- Dòng mào đầu nhẹ phía trên để lấp khoảng trống đầu section -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 w-full">
+    <p
+      class="reveal text-[10px] sm:text-xs md:text-sm font-semibold text-amber-300/90 tracking-[0.22em] uppercase text-center md:text-left"
+    >
+      Hồ sơ hợp tác &amp; thương hiệu đồng hành
+    </p>
+  </div>
+
+  <!-- Nội dung chính phủ đều 2 cột -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 w-full my-auto py-4">
+    <div class="grid grid-cols-12 gap-3.5 sm:gap-8 md:gap-10 items-stretch">
+      <!-- CỘT TRÁI: 50+ QUÝ KHÁCH HÀNG - ĐỐI TÁC & 1 ẢNH LỚN -->
+      <div class="reveal d1 col-span-7 md:col-span-8 flex flex-col justify-between gap-4 sm:gap-6">
+        <div class="flex items-center gap-2.5 sm:gap-4">
+          <span
+            class="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl leading-none bg-gradient-to-b from-amber-200 via-amber-400 to-yellow-600 bg-clip-text text-transparent drop-shadow-[0_4px_18px_rgba(245,158,11,0.35)]"
+          >
+            50+
+          </span>
+          <h2
+            class="font-display font-bold text-xs sm:text-2xl md:text-3xl uppercase tracking-wider text-amber-100 leading-snug"
+          >
+            QUÝ KHÁCH HÀNG - ĐỐI TÁC
+          </h2>
+        </div>
+
+        <div
+          class="w-full flex-1 flex items-center justify-center rounded-2xl md:rounded-3xl overflow-hidden border border-amber-400/40 bg-black/45 shadow-[0_18px_45px_rgba(0,0,0,0.8)] p-2 sm:p-4 md:p-5"
+        >
+          <img
+            src="images/logo.jpg"
+            alt="50+ Quý Khách Hàng - Đối Tác của MC Tuyết Ngân"
+            class="w-full h-auto max-h-[340px] sm:max-h-[440px] rounded-xl object-contain"
+            loading="lazy"
+          />
+        </div>
+
+        <div
+          class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white/[0.04] border border-amber-400/25 text-[10px] sm:text-xs text-amber-100/90"
+        >
+          <span>Thương hiệu lớn • Trung tâm thương mại • F&amp;B • Sự kiện</span>
+          <span class="font-semibold text-amber-300">Đồng hành lâu dài</span>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: Ảnh MC kéo cao cân đối với cột trái -->
+      <div class="reveal d2 col-span-5 md:col-span-4 flex justify-center md:justify-end">
+        <div class="relative w-full h-full max-w-[215px] sm:max-w-xs md:max-w-[350px] flex">
           <div
-            class="flex-1 rounded-xl sm:rounded-2xl md:rounded-3xl overflow-hidden border border-amber-400/45 md:border-2 shadow-[0_14px_35px_rgba(0,0,0,0.65)] bg-black/30 aspect-[2/3] min-h-[260px] sm:min-h-[380px]"
+            class="w-full h-full min-h-[250px] sm:min-h-[380px] rounded-2xl md:rounded-3xl overflow-hidden border border-amber-400/45 shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-black/60"
           >
             <img
-              src="images/avata3.jpg"
-              alt="MC Tây Phong - Kinh nghiệm và Thế mạnh"
+              src="images/avc.jpg"
+              alt="MC Lê Thị Tuyết Ngân - Khách hàng và Đối tác"
               class="w-full h-full object-cover object-top"
               loading="lazy"
             />
           </div>
-          <div
-            class="mt-3 text-center bg-black/35 border border-amber-400/25 rounded-lg sm:rounded-xl py-1.5 sm:py-2.5 px-2 sm:px-4 backdrop-blur-sm"
-          >
-            <span class="font-display font-bold text-amber-300 uppercase tracking-wider text-[10px] sm:text-xs md:text-sm">
-              MC TÂY PHONG
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- CỘT PHẢI: KINH NGHIỆM (trên) & THẾ MẠNH (dưới) giãn đều chiều cao -->
-      <div class="reveal d2 col-span-7 flex flex-col justify-between gap-4 sm:gap-6 md:gap-8">
-        <!-- Khối KINH NGHIỆM -->
-        <div class="flex-1 flex flex-col justify-center rounded-xl sm:rounded-2xl bg-black/30 border border-amber-400/25 p-3.5 sm:p-6 md:p-8 backdrop-blur-sm">
-          <h3
-            class="font-display font-bold text-xs sm:text-lg md:text-xl uppercase tracking-wider text-amber-300 flex items-center gap-1.5 sm:gap-2 mb-3 sm:mb-4"
-          >
-            <span class="text-amber-400 text-[10px] sm:text-base">◆</span>
-            <span>KINH NGHIỆM</span>
-          </h3>
-          <ul class="space-y-2.5 sm:space-y-3.5 text-[11px] sm:text-sm md:text-base text-amber-50/95 leading-relaxed">
-            <li class="flex items-start gap-1.5 sm:gap-2.5">
-              <span class="text-amber-400 font-bold shrink-0">•</span>
-              <span>Trên 10 năm trong lĩnh vực dẫn chương trình</span>
-            </li>
-            <li class="flex items-start gap-1.5 sm:gap-2.5">
-              <span class="text-amber-400 font-bold shrink-0">•</span>
-              <span>Khả năng làm chủ sân khấu, khuấy động không khí</span>
-            </li>
-            <li class="flex items-start gap-1.5 sm:gap-2.5">
-              <span class="text-amber-400 font-bold shrink-0">•</span>
-              <span>Giao tiếp linh hoạt, xử lí tình huống nhanh nhạy</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Khối THẾ MẠNH -->
-        <div class="flex-1 flex flex-col justify-center rounded-xl sm:rounded-2xl bg-black/30 border border-amber-400/25 p-3.5 sm:p-6 md:p-8 backdrop-blur-sm">
-          <h3
-            class="font-display font-bold text-xs sm:text-lg md:text-xl uppercase tracking-wider text-amber-300 flex items-center gap-1.5 sm:gap-2 mb-3 sm:mb-4"
-          >
-            <span class="text-amber-400 text-[10px] sm:text-base">◆</span>
-            <span>THẾ MẠNH</span>
-          </h3>
-          <ul class="space-y-2.5 sm:space-y-3.5 text-[11px] sm:text-sm md:text-base text-amber-50/95 leading-relaxed">
-            <li class="flex items-start gap-1.5 sm:gap-2.5">
-              <span class="text-amber-400 font-bold shrink-0">•</span>
-              <span>Các chương trình mang tính chất hoạt náo, giao lưu khán giả, kết nối người chơi, khuấy động không khí...</span>
-            </li>
-            <li class="flex items-start gap-1.5 sm:gap-2.5">
-              <span class="text-amber-400 font-bold shrink-0">•</span>
-              <span>Sự kiện khai trương, tân niên, tất niên, sinh nhật...</span>
-            </li>
-            <li class="flex items-start gap-1.5 sm:gap-2.5">
-              <span class="text-amber-400 font-bold shrink-0">•</span>
-              <span>Sân khấu ngoài trời, teambuilding...</span>
-            </li>
-          </ul>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Chân đệm nhẹ phía dưới để cân bằng không gian -->
+  <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 w-full">
+    <div class="h-2 sm:h-4"></div>
   </div>
 </section>
 
       <!-- ═══ trangphuc va phong cach ═══ -->
-     <section
-  id="blog"
-  class="relative min-h-screen flex flex-col justify-center py-14 sm:py-20 md:py-24 overflow-hidden bg-gradient-to-br from-[#2b0907] via-[#4a0e0a] to-[#1a0504] text-white"
->
-  <!-- Ánh sáng cam ấm đồng bộ -->
-  <div
-    class="absolute inset-0 bg-[radial-gradient(circle_at_25%_40%,rgba(245,158,11,0.22),transparent_55%),radial-gradient(circle_at_80%_30%,rgba(234,88,12,0.25),transparent_60%)] pointer-events-none"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="absolute -bottom-16 left-10 w-64 h-64 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="absolute top-1/3 right-10 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"
-    aria-hidden="true"
-  ></div>
-
-  <div class="relative z-10 max-w-6xl mx-auto px-3 sm:px-6 w-full flex-1 flex flex-col justify-center">
-    <!-- Tiêu đề lớn -->
-    <div class="mb-6 sm:mb-10 md:mb-12 text-center md:text-left">
-      <h2
-        class="reveal d1 font-display font-extrabold text-xl sm:text-4xl md:text-5xl uppercase tracking-wide bg-gradient-to-r from-amber-100 via-amber-300 to-orange-400 bg-clip-text text-transparent"
-      >
-        PHONG CÁCH và TRANG PHỤC
-      </h2>
-    </div>
-
-    <!-- Bố cục 2 cột phủ đều chiều cao: Nội dung bên trái (7) - Ảnh phủ kín ô bên phải (5) -->
-    <div class="grid grid-cols-12 gap-3 sm:gap-6 md:gap-8 items-stretch">
-      <!-- CỘT TRÁI: NỘI DUNG PHỦ ĐỀU -->
-      <div class="reveal d1 col-span-7 flex flex-col gap-3 sm:gap-5">
-        <!-- Khối Phong cách -->
-        <div class="flex-1 flex flex-col justify-center rounded-xl sm:rounded-2xl bg-black/30 border border-orange-400/25 p-3.5 sm:p-6 md:p-7 backdrop-blur-sm">
-          <div class="flex items-start gap-2 sm:gap-3">
-            <span class="text-orange-400 font-bold text-xs sm:text-base mt-0.5 shrink-0">•</span>
-            <div>
-              <h3 class="font-display font-bold text-xs sm:text-lg md:text-xl text-amber-300 mb-1.5 sm:mb-2.5">
-                Phong cách: duyên dáng, hoạt náo, gần gũi....
-              </h3>
-            </div>
-          </div>
-        </div>
-
-        <!-- Khối Trang phục -->
-        <div class="flex-1 flex flex-col justify-center rounded-xl sm:rounded-2xl bg-black/30 border border-orange-400/25 p-3.5 sm:p-6 md:p-7 backdrop-blur-sm">
-          <div class="flex items-start gap-2 sm:gap-3">
-            <span class="text-orange-400 font-bold text-xs sm:text-base mt-0.5 shrink-0">•</span>
-            <div>
-              <h3 class="font-display font-bold text-xs sm:text-lg md:text-xl text-amber-300 mb-1.5 sm:mb-2.5">
-                Trang phục : đa dạng, phù hợp theo từng tính chất và yêu cầu của chương trình
-              </h3>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- CỘT PHẢI: 3 Ô ẢNH PHỦ KÍN TỪNG Ô -->
-      <div class="reveal d2 col-span-5 flex flex-col gap-3 sm:gap-5">
-        <!-- Ô ảnh 1 -->
-        <article
-          class="card-h group flex-1 min-h-[110px] sm:min-h-[150px] rounded-xl sm:rounded-2xl overflow-hidden bg-black/35 border border-orange-400/30 hover:border-amber-400/70 transition-colors"
-        >
-          <img
-            src="images/tp4.jpg"
-            alt="Trang phục hoạt náo, chú hề"
-            class="w-full h-full object-cover object-top"
-            loading="lazy"
-          />
-        </article>
-
-        <!-- Ô ảnh 2 -->
-        <article
-          class="card-h group flex-1 min-h-[110px] sm:min-h-[150px] rounded-xl sm:rounded-2xl overflow-hidden bg-black/35 border border-orange-400/30 hover:border-amber-400/70 transition-colors"
-        >
-          <img
-            src="images/tp2.jpg"
-            alt="Trang phục MC sự kiện"
-            class="w-full h-full object-cover object-top"
-            loading="lazy"
-          />
-        </article>
-
-        <!-- Ô ảnh 3 -->
-        <article
-          class="card-h group flex-1 min-h-[110px] sm:min-h-[150px] rounded-xl sm:rounded-2xl overflow-hidden bg-black/35 border border-orange-400/30 hover:border-amber-400/70 transition-colors"
-        >
-          <img
-            src="images/tp5.jpg"
-            alt="Trang phục MC chương trình truyền thống"
-            class="w-full h-full object-cover object-top"
-            loading="lazy"
-          />
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
 
       <!-- ═══ trang bao lien quan ═══ -->
       <section
   id="reviews"
-  class="relative py-16 md:py-24 overflow-hidden bg-gradient-to-br from-[#2b0907] via-[#4a0e0a] to-[#1a0504] text-white"
+  style="
+    background:
+      radial-gradient(ellipse at 25% 22%, rgba(212, 175, 55, 0.2), transparent 52%),
+      radial-gradient(ellipse at 78% 68%, rgba(245, 158, 11, 0.14), transparent 52%),
+      radial-gradient(circle at 50% 50%, #12100e 0%, #050507 75%, #030304 100%);
+  "
+  class="relative py-16 sm:py-24 overflow-hidden text-white"
 >
-  <!-- Ánh sáng cam ấm đồng bộ -->
+  <!-- Quầng sáng spotlight mềm -->
   <div
-    class="absolute inset-0 bg-[radial-gradient(circle_at_25%_40%,rgba(245,158,11,0.22),transparent_55%),radial-gradient(circle_at_80%_30%,rgba(234,88,12,0.25),transparent_60%)] pointer-events-none"
+    class="absolute top-16 left-6 w-72 h-72 bg-amber-400/12 rounded-full blur-3xl pointer-events-none"
     aria-hidden="true"
   ></div>
   <div
-    class="absolute -bottom-16 left-10 w-64 h-64 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="absolute top-1/3 right-10 w-72 h-72 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"
+    class="absolute bottom-20 right-6 w-72 h-72 bg-yellow-500/10 rounded-full blur-3xl pointer-events-none"
     aria-hidden="true"
   ></div>
 
-  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 w-full">
-    <!-- Tiêu đề -->
-    <div class="mb-8 md:mb-12 text-center md:text-left">
+  <!-- Hiệu ứng vệt sáng vàng sang trọng dưới chân section -->
+  <div
+    class="absolute inset-x-0 bottom-0 h-24 md:h-32 pointer-events-none overflow-hidden"
+    aria-hidden="true"
+  >
+    <div
+      class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-amber-500/20 via-amber-400/5 to-transparent"
+    ></div>
+    <div
+      class="absolute -left-10 -right-10 bottom-6 h-[2px] -rotate-2 bg-gradient-to-r from-transparent via-amber-300/85 to-transparent shadow-[0_0_16px_rgba(251,191,36,0.9)]"
+    ></div>
+    <div
+      class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-yellow-400/75 to-transparent shadow-[0_0_12px_rgba(245,158,11,0.8)]"
+    ></div>
+    <div
+      class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-amber-200/50 to-transparent"
+    ></div>
+  </div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 w-full">
+    <!-- Tiêu đề section -->
+    <div class="mb-8 sm:mb-12 text-center md:text-left">
       <p
-        class="reveal text-xs md:text-sm font-semibold text-amber-300 tracking-[0.2em] uppercase mb-1.5"
+        class="reveal text-[11px] sm:text-xs md:text-sm font-semibold text-amber-300 tracking-[0.22em] uppercase mb-1.5"
       >
-        Các Trang báo &amp; Truyền hình
+        Hình ảnh thực tế dẫn chương trình
       </p>
       <h2
-        class="reveal d1 font-display font-extrabold text-2xl sm:text-4xl md:text-5xl uppercase tracking-wide bg-gradient-to-r from-amber-100 via-amber-300 to-orange-400 bg-clip-text text-transparent"
+        class="reveal d1 font-display font-extrabold text-2xl sm:text-4xl md:text-5xl uppercase tracking-wide bg-gradient-to-r from-amber-100 via-amber-300 to-yellow-500 bg-clip-text text-transparent"
       >
-        Bài viết liên quan
+        Sự kiện và Hội thảo
       </h2>
     </div>
 
-    <!-- Khối danh sách các trang báo -->
-    <div class="reveal d1 rounded-2xl bg-black/30 border border-orange-400/25 p-5 sm:p-6 mb-8 md:mb-10 backdrop-blur-sm">
-      <h3 class="font-display font-bold text-base sm:text-lg md:text-xl text-amber-300 mb-3.5 flex items-center gap-2">
-        <span class="text-orange-400">◆</span>
-        <span>Các trang báo:</span>
-      </h3>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 text-xs sm:text-sm md:text-base text-amber-50/95">
-        <div class="flex items-center gap-2 rounded-xl bg-black/25 border border-orange-400/15 px-3 py-2">
-          <span class="text-orange-400 font-bold">•</span>
-          <span>VnExpress.net</span>
-        </div>
-        <div class="flex items-center gap-2 rounded-xl bg-black/25 border border-orange-400/15 px-3 py-2">
-          <span class="text-orange-400 font-bold">•</span>
-          <span>Saodoanhnhan.net</span>
-        </div>
-        <div class="flex items-center gap-2 rounded-xl bg-black/25 border border-orange-400/15 px-3 py-2">
-          <span class="text-orange-400 font-bold">•</span>
-          <span>Sandien24h</span>
-        </div>
-        <div class="flex items-center gap-2 rounded-xl bg-black/25 border border-orange-400/15 px-3 py-2">
-          <span class="text-orange-400 font-bold">•</span>
-          <span>Nguoinoitieng</span>
-        </div>
-        <div class="flex items-center gap-2 rounded-xl bg-black/25 border border-orange-400/15 px-3 py-2">
-          <span class="text-orange-400 font-bold">•</span>
-          <span>Baomoi</span>
-        </div>
-        <div class="flex items-center gap-2 rounded-xl bg-black/25 border border-orange-400/15 px-3 py-2">
-          <span class="text-orange-400 font-bold">•</span>
-          <span>HTV</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Lưới 4 ảnh bài báo: bấm vào từng ảnh để phóng to xem rõ -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 md:gap-6">
+    <!-- Danh sách các block collage xổ dọc -->
+    <div class="space-y-8 sm:space-y-12">
+      <!-- BLOCK 1: Mẫu giống ảnh bạn gửi (Cụm ảnh trái + Tiêu đề sự kiện + Ảnh dọc bên phải) -->
       <article
-        class="reveal d1 card-h group rounded-xl sm:rounded-2xl overflow-hidden bg-black/35 border border-orange-400/25 hover:border-amber-400/70 transition-colors p-2 sm:p-2.5 backdrop-blur-sm"
+        class="reveal d1 rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-amber-400/30 p-2.5 sm:p-5 backdrop-blur-sm shadow-[0_18px_45px_rgba(0,0,0,0.8)]"
       >
-        <button
-          type="button"
-          data-press-src="images/bao1.jpg"
-          data-press-alt="Bài báo liên quan MC Tây Phong 1"
-          class="press-open-btn block w-full text-left cursor-zoom-in focus:outline-none"
-          aria-label="Xem phóng to Bài báo liên quan MC Tây Phong 1"
-        >
-          <div class="pf w-full aspect-[3/4] rounded-lg sm:rounded-xl overflow-hidden bg-black/40">
-            <img
-              src="images/bao1.jpg"
-              alt="Bài báo liên quan MC Tây Phong 1"
-              class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
-              loading="lazy"
-            />
+        <div class="grid grid-cols-12 gap-2 sm:gap-4 items-stretch">
+          <!-- Cụm bên trái: 2 hàng ảnh + tiêu đề sự kiện -->
+          <div class="col-span-8 flex flex-col justify-between gap-2 sm:gap-3">
+            <!-- Hàng trên: 1 ảnh dọc/vuông nhỏ bên trái + 1 ảnh ngang sân khấu lớn bên phải -->
+            <div class="grid grid-cols-12 gap-2 sm:gap-3 items-stretch">
+              <button
+                type="button"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                aria-label="Phóng to ảnh sự kiện 1"
+              >
+                <div class="w-full h-full min-h-[92px] sm:min-h-[165px] aspect-[3/4] overflow-hidden">
+                  <img
+                    src="images/sk.jpg"
+                    alt="Sự kiện Vu Lan Báo Hiếu - Ảnh 1"
+                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="event-open-btn col-span-8 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                aria-label="Phóng to ảnh sự kiện 2"
+              >
+                <div class="w-full h-full min-h-[92px] sm:min-h-[165px] aspect-[16/10] overflow-hidden">
+                  <img
+                    src="images/sk1.jpg"
+                    alt="Sự kiện Vu Lan Báo Hiếu - Sân khấu chính"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+            </div>
+
+            <!-- Hàng dưới: 1 ảnh dọc nhỏ trái + 2 ảnh ngang nhỏ phải -->
+            <div class="grid grid-cols-12 gap-2 sm:gap-3 items-stretch">
+              <button
+                type="button"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                aria-label="Phóng to ảnh sự kiện 3"
+              >
+                <div class="w-full h-full min-h-[82px] sm:min-h-[135px] aspect-[4/3] overflow-hidden">
+                  <img
+                    src="images/sk7.jpg"
+                    alt="Sự kiện Vu Lan Báo Hiếu - Ảnh 3"
+                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                aria-label="Phóng to ảnh sự kiện 4"
+              >
+                <div class="w-full h-full min-h-[82px] sm:min-h-[135px] aspect-[4/3] overflow-hidden">
+                  <img
+                    src="images/sk8.jpg"
+                    alt="Sự kiện Vu Lan Báo Hiếu - Ảnh 4"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                aria-label="Phóng to ảnh sự kiện 5"
+              >
+                <div class="w-full h-full min-h-[82px] sm:min-h-[135px] aspect-[4/3] overflow-hidden">
+                  <img
+                    src="images/sk9.jpg"
+                    alt="Sự kiện Vu Lan Báo Hiếu - Ảnh 5"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+            </div>
+
+            <!-- Tên sự kiện & đơn vị -->
+            <div class="pt-1 sm:pt-2 px-0.5">
+              <h3
+                class="font-display font-extrabold text-xs sm:text-xl md:text-2xl uppercase tracking-wide text-amber-300 leading-tight"
+              >
+            </div>
           </div>
-        </button>
+
+          <!-- Cột phải: Ảnh MC dáng đứng nổi bật -->
+          <div class="col-span-4 flex">
+            <button
+              type="button"
+              class="event-open-btn w-full h-full group rounded-xl sm:rounded-2xl overflow-hidden border border-amber-400/35 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+              aria-label="Phóng to ảnh MC nổi bật"
+            >
+              <div class="w-full h-full min-h-[210px] sm:min-h-[340px] aspect-[2/3] overflow-hidden">
+                <img
+                  src="images/dsk2.jpg"
+                  alt="MC Lê Thị Tuyết Ngân - Sự kiện Vu Lan Báo Hiếu"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+          </div>
+        </div>
       </article>
 
+      <!-- BLOCK 2: Nhân bản tương tự cho sự kiện / hội thảo tiếp theo -->
       <article
-        class="reveal d2 card-h group rounded-xl sm:rounded-2xl overflow-hidden bg-black/35 border border-orange-400/25 hover:border-amber-400/70 transition-colors p-2 sm:p-2.5 backdrop-blur-sm"
+        class="reveal d2 rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-amber-400/30 p-2.5 sm:p-5 backdrop-blur-sm shadow-[0_18px_45px_rgba(0,0,0,0.8)]"
       >
-        <button
-          type="button"
-          data-press-src="images/bao2.jpg"
-          data-press-alt="Bài báo liên quan MC Tây Phong 2"
-          class="press-open-btn block w-full text-left cursor-zoom-in focus:outline-none"
-          aria-label="Xem phóng to Bài báo liên quan MC Tây Phong 2"
-        >
-          <div class="pf w-full aspect-[3/4] rounded-lg sm:rounded-xl overflow-hidden bg-black/40">
-            <img
-              src="images/bao2.jpg"
-              alt="Bài báo liên quan MC Tây Phong 2"
-              class="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
-              loading="lazy"
-            />
+        <div class="grid grid-cols-12 gap-2 sm:gap-4 items-stretch">
+          <div class="col-span-8 flex flex-col justify-between gap-2 sm:gap-3">
+            <div class="grid grid-cols-12 gap-2 sm:gap-3 items-stretch">
+              <button
+                type="button"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                aria-label="Phóng to ảnh hội thảo 1"
+              >
+                <div class="w-full h-full min-h-[92px] sm:min-h-[165px] aspect-[3/4] overflow-hidden">
+                  <img
+                    src="images/sk2.jpg"
+                    alt="Hội thảo - Ảnh 1"
+                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="event-open-btn col-span-8 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                aria-label="Phóng to ảnh hội thảo 2"
+              >
+                <div class="w-full h-full min-h-[92px] sm:min-h-[165px] aspect-[16/10] overflow-hidden">
+                  <img
+                    src="images/sk3.jpg"
+                    alt="Hội thảo - Sân khấu chính"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-12 gap-2 sm:gap-3 items-stretch">
+              <button
+                type="button"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                aria-label="Phóng to ảnh hội thảo 3"
+              >
+                <div class="w-full h-full min-h-[82px] sm:min-h-[135px] aspect-[4/3] overflow-hidden">
+                  <img
+                    src="images/sk4.jpg"
+                    alt="Hội thảo - Ảnh 3"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                aria-label="Phóng to ảnh hội thảo 4"
+              >
+                <div class="w-full h-full min-h-[82px] sm:min-h-[135px] aspect-[4/3] overflow-hidden">
+                  <img
+                    src="images/sk5.jpg"
+                    alt="Hội thảo - Ảnh 4"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                aria-label="Phóng to ảnh hội thảo 5"
+              >
+                <div class="w-full h-full min-h-[82px] sm:min-h-[135px] aspect-[4/3] overflow-hidden">
+                  <img
+                    src="images/sk6.jpg"
+                    alt="Hội thảo - Ảnh 5"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+              </button>
+            </div>
+
+            <div class="pt-1 sm:pt-2 px-0.5">
+              <h3
+                class="font-display font-extrabold text-xs sm:text-xl md:text-2xl uppercase tracking-wide text-amber-300 leading-tight"
+              >
+
+              </h3>
+              <p class="text-[10px] sm:text-sm uppercase tracking-[0.16em] text-amber-100/85 mt-0.5">
+
+              </p>
+            </div>
           </div>
-        </button>
+
+          <div class="col-span-4 flex">
+            <button
+              type="button"
+              class="event-open-btn w-full h-full group rounded-xl sm:rounded-2xl overflow-hidden border border-amber-400/35 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+              aria-label="Phóng to ảnh MC hội thảo"
+            >
+              <div class="w-full h-full min-h-[210px] sm:min-h-[340px] aspect-[2/3] overflow-hidden">
+                <img
+                  src="images/dsk.jpg"
+                  alt="MC Lê Thị Tuyết Ngân - Hội thảo"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+          </div>
+        </div>
       </article>
-    </div>
-
-    <!-- KHỐI KHÁCH MỜI CHƯƠNG TRÌNH TRUYỀN HÌNH -->
-    <div class="mt-12 md:mt-16 pt-10 border-t border-orange-400/20">
-      <div class="reveal rounded-2xl bg-black/30 border border-orange-400/25 p-5 sm:p-6 mb-8 md:mb-10 backdrop-blur-sm">
-        <h3 class="font-display font-bold text-lg sm:text-xl md:text-2xl uppercase tracking-wider text-amber-300 flex items-center gap-2.5">
-          <span class="text-orange-400">◆</span>
-          <span>Khách mời của nhiều chương trình truyền hình</span>
-        </h3>
-      </div>
-
-      <!-- Lưới ô ảnh chương trình truyền hình tương tự (bấm vào từng ảnh để phóng to) -->
-      <!-- Lưới ô ảnh chương trình truyền hình tương tự (bấm vào từng ảnh để phóng to) -->
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 md:gap-6">
-  <article
-    class="reveal d1 card-h group rounded-xl sm:rounded-2xl overflow-hidden bg-black/35 border border-orange-400/25 hover:border-amber-400/70 transition-colors p-2 sm:p-2.5 backdrop-blur-sm"
-  >
-    <button
-      type="button"
-      class="press-open-btn block w-full text-left cursor-zoom-in focus:outline-none"
-      aria-label="Xem phóng to Khách mời chương trình truyền hình 1"
-    >
-      <div class="pf w-full aspect-[3/4] rounded-lg sm:rounded-xl overflow-hidden bg-black/40">
-        <img
-          src="images/td1.jpg"
-          alt="Khách mời chương trình truyền hình 1"
-          class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
-          loading="lazy"
-        />
-      </div>
-    </button>
-  </article>
-
-  <article
-    class="reveal d2 card-h group rounded-xl sm:rounded-2xl overflow-hidden bg-black/35 border border-orange-400/25 hover:border-amber-400/70 transition-colors p-2 sm:p-2.5 backdrop-blur-sm"
-  >
-    <button
-      type="button"
-      class="press-open-btn block w-full text-left cursor-zoom-in focus:outline-none"
-      aria-label="Xem phóng to Khách mời chương trình truyền hình 2"
-    >
-      <div class="pf w-full aspect-[3/4] rounded-lg sm:rounded-xl overflow-hidden bg-black/40">
-        <img
-          src="images/td2.jpg"
-          alt="Khách mời chương trình truyền hình 2"
-          class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
-          loading="lazy"
-        />
-      </div>
-    </button>
-  </article>
-
-  <article
-    class="reveal d3 card-h group rounded-xl sm:rounded-2xl overflow-hidden bg-black/35 border border-orange-400/25 hover:border-amber-400/70 transition-colors p-2 sm:p-2.5 backdrop-blur-sm"
-  >
-    <button
-      type="button"
-      class="press-open-btn block w-full text-left cursor-zoom-in focus:outline-none"
-      aria-label="Xem phóng to Khách mời chương trình truyền hình 3"
-    >
-      <div class="pf w-full aspect-[3/4] rounded-lg sm:rounded-xl overflow-hidden bg-black/40">
-        <img
-          src="images/td3.jpg"
-          alt="Khách mời chương trình truyền hình 3"
-          class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
-          loading="lazy"
-        />
-      </div>
-    </button>
-  </article>
-
-  <article
-    class="reveal d4 card-h group rounded-xl sm:rounded-2xl overflow-hidden bg-black/35 border border-orange-400/25 hover:border-amber-400/70 transition-colors p-2 sm:p-2.5 backdrop-blur-sm"
-  >
-    <button
-      type="button"
-      class="press-open-btn block w-full text-left cursor-zoom-in focus:outline-none"
-      aria-label="Xem phóng to Khách mời chương trình truyền hình 4"
-    >
-      <div class="pf w-full aspect-[3/4] rounded-lg sm:rounded-xl overflow-hidden bg-black/40">
-        <img
-          src="images/td4.jpg"
-          alt="Khách mời chương trình truyền hình 4"
-          class="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
-          loading="lazy"
-        />
-      </div>
-    </button>
-  </article>
-</div>
-
-<!-- Khung xem phóng to ảnh bài báo & truyền hình -->
-<div
-  id="press-lightbox"
-  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-sm"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Xem ảnh phóng to"
->
-  <div class="relative max-w-3xl w-full max-h-[90vh] flex flex-col items-center justify-center">
-    <button
-      id="press-lightbox-close"
-      type="button"
-      class="self-end mb-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white px-4 py-1.5 text-xs sm:text-sm font-semibold border border-white/20 transition-colors"
-    >
-      Đóng ✕
-    </button>
-    <div class="w-full overflow-auto rounded-2xl bg-zinc-950/90 border border-amber-400/30 p-2 sm:p-4 flex justify-center">
-      <img
-        id="press-lightbox-img"
-        src=""
-        alt=""
-        class="max-h-[78vh] w-auto object-contain rounded-lg"
-      />
     </div>
   </div>
-</div>
 
-<script>
-  (function () {
-    const modal = document.getElementById("press-lightbox");
-    const modalImg = document.getElementById("press-lightbox-img");
-    const closeBtn = document.getElementById("press-lightbox-close");
-    const triggers = document.querySelectorAll(".press-open-btn");
+  <!-- Khung xem phóng to ảnh sự kiện (có nút chuyển ảnh Trước / Sau) -->
+  <div
+    id="event-lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-3 sm:p-6 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Xem ảnh sự kiện phóng to"
+  >
+    <div class="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center justify-center">
+      <div class="w-full flex items-center justify-between mb-2.5">
+        <span id="event-lightbox-counter" class="text-xs sm:text-sm text-amber-300 font-medium"></span>
+        <button
+          id="event-lightbox-close"
+          type="button"
+          class="rounded-full bg-white/15 hover:bg-white/25 text-white px-4 py-1.5 text-xs sm:text-sm font-semibold border border-white/20 transition-colors"
+        >
+          Đóng ✕
+        </button>
+      </div>
 
-    if (!modal || !modalImg || !closeBtn || !triggers.length) return;
+      <div class="relative w-full overflow-hidden rounded-2xl bg-zinc-950/95 border border-amber-400/35 p-2 sm:p-4 flex items-center justify-center">
+        <button
+          id="event-lightbox-prev"
+          type="button"
+          class="absolute left-2 sm:left-4 z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/70 hover:bg-amber-400 hover:text-zinc-950 text-white border border-amber-400/40 flex items-center justify-center transition-colors"
+          aria-label="Ảnh trước"
+        >
+          ‹
+        </button>
 
-    function openModal(src, alt) {
-      if (!src) return;
-      modalImg.src = src;
-      modalImg.alt = alt || "Ảnh phóng to";
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.body.style.overflow = "hidden";
-    }
+        <img
+          id="event-lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[76vh] w-auto object-contain rounded-lg"
+        />
 
-    function closeModal() {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      modalImg.src = "";
-      document.body.style.overflow = "";
-    }
+        <button
+          id="event-lightbox-next"
+          type="button"
+          class="absolute right-2 sm:right-4 z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/70 hover:bg-amber-400 hover:text-zinc-950 text-white border border-amber-400/40 flex items-center justify-center transition-colors"
+          aria-label="Ảnh tiếp theo"
+        >
+          ›
+        </button>
+      </div>
+    </div>
+  </div>
 
-    triggers.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const thumbImg = btn.querySelector("img");
+  <script>
+    (function () {
+      const modal = document.getElementById("event-lightbox");
+      const modalImg = document.getElementById("event-lightbox-img");
+      const counterEl = document.getElementById("event-lightbox-counter");
+      const closeBtn = document.getElementById("event-lightbox-close");
+      const prevBtn = document.getElementById("event-lightbox-prev");
+      const nextBtn = document.getElementById("event-lightbox-next");
+      const triggers = Array.from(document.querySelectorAll(".event-open-btn"));
+
+      if (!modal || !modalImg || !closeBtn || !triggers.length) return;
+
+      let currentIndex = 0;
+
+      function showSlide(index) {
+        currentIndex = (index + triggers.length) % triggers.length;
+        const thumbImg = triggers[currentIndex].querySelector("img");
         if (!thumbImg) return;
-        const imgSrc = thumbImg.currentSrc || thumbImg.getAttribute("src");
-        openModal(imgSrc, thumbImg.alt);
-      });
-    });
-
-    closeBtn.addEventListener("click", closeModal);
-
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) closeModal();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
-        closeModal();
+        modalImg.src = thumbImg.currentSrc || thumbImg.getAttribute("src");
+        modalImg.alt = thumbImg.alt || "Ảnh sự kiện";
+        if (counterEl) {
+          counterEl.textContent = `${currentIndex + 1} / ${triggers.length}`;
+        }
       }
-    });
-  })();
-</script>
+
+      function openModal(index) {
+        showSlide(index);
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        modalImg.src = "";
+        document.body.style.overflow = "";
+      }
+
+      triggers.forEach((btn, idx) => {
+        btn.addEventListener("click", () => openModal(idx));
+      });
+
+      prevBtn && prevBtn.addEventListener("click", () => showSlide(currentIndex - 1));
+      nextBtn && nextBtn.addEventListener("click", () => showSlide(currentIndex + 1));
+      closeBtn.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (modal.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeModal();
+        if (e.key === "ArrowLeft") showSlide(currentIndex - 1);
+        if (e.key === "ArrowRight") showSlide(currentIndex + 1);
+      });
+    })();
+  </script>
 </section>
 
       <!-- ═══ chương trình đã dẫn  ═══ -->
       <section
   id="work"
-  class="relative py-20 md:py-24 overflow-hidden bg-gradient-to-br from-[#2b0907] via-[#4a0e0a] to-[#1a0504] text-white"
+  style="
+    background:
+      radial-gradient(ellipse at 25% 22%, rgba(212, 175, 55, 0.2), transparent 52%),
+      radial-gradient(ellipse at 78% 68%, rgba(245, 158, 11, 0.14), transparent 52%),
+      radial-gradient(circle at 50% 50%, #12100e 0%, #050507 75%, #030304 100%);
+  "
+  class="relative py-16 sm:py-24 overflow-hidden text-white"
 >
   <!-- Ánh sáng cam ấm đồng bộ -->
   <div
@@ -1097,35 +1112,35 @@
       <ul class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm md:text-base text-amber-50/95 leading-relaxed">
         <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
           <span class="text-orange-400 font-bold shrink-0">•</span>
-          <span>Kỷ Niệm 160 Năm Ngày Thành Lập Thảo Cầm Viên Sài Gòn</span>
+          <span>Year End Party — MỘC FnB</span>
         </li>
         <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
           <span class="text-orange-400 font-bold shrink-0">•</span>
-          <span>Lễ Hội Hoa Xuân Tại Bờ Hồ Trúc Giang - Tỉnh Bến Tre</span>
+          <span>Sự kiện “Ngày của Mẹ” — Hùng Vương Plaza</span>
         </li>
         <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
           <span class="text-orange-400 font-bold shrink-0">•</span>
-          <span>Lễ Ra Mắt Chính Thức Công Ty Cổ Phần Quốc Tế JYK</span>
+          <span>Sự kiện ra mắt sản phẩm mới — Panasonic</span>
         </li>
         <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
           <span class="text-orange-400 font-bold shrink-0">•</span>
-          <span>Chương Trình Tất Niên Bệnh Viện Nhi Đồng Thành Phố</span>
+          <span>Year End Party — Alien</span>
         </li>
         <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
           <span class="text-orange-400 font-bold shrink-0">•</span>
-          <span>Sự Kiện Tri Ân Khách Hàng Của Công Ty Cổ Phần Thương Mại Intend Pharma</span>
+          <span>Sự kiện ra mắt sản phẩm mới — AHC</span>
         </li>
         <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
           <span class="text-orange-400 font-bold shrink-0">•</span>
-          <span>Chương Trình Gặp Mặt Đầu Năm - Trung Tâm Công Nghệ Môi Trường</span>
+          <span>Sự kiện Tết 2024 — Hùng Vương Plaza</span>
         </li>
         <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
           <span class="text-orange-400 font-bold shrink-0">•</span>
-          <span>Sự Kiện Lễ Hội Ẩm Thực "Non Sông Thống Nhất" Tại Thảo Cầm Viên Sài Gòn</span>
+          <span>Ngân hàng Quốc Tế (VIB) — Concert Anh Trai "Say Hi" (Mùa 1)</span>
         </li>
         <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
           <span class="text-orange-400 font-bold shrink-0">•</span>
-          <span>Chương Trình Họp Mặt Cuối Năm Công Ty Bê Tông Hoàng Sở</span>
+          <span>Year End Party — SKAM Fashion</span>
         </li>
       </ul>
     </div>
@@ -1138,7 +1153,7 @@
     <div class="pf w-full aspect-[4/3] overflow-hidden bg-black/40">
       <!-- SỬA: Đổi sang tên file ảnh thực tế trong thư mục images/ nếu có -->
       <img
-        src="images/lhat.jpg"
+        src="images/av1 (1).jpg"
         alt="Ảnh sự kiện 1"
         class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
         loading="lazy"
@@ -1152,7 +1167,7 @@
     <div class="pf w-full aspect-[4/3] overflow-hidden bg-black/40">
       <!-- SỬA: Đổi sang tên file ảnh thực tế trong thư mục images/ nếu có -->
       <img
-        src="images/bvnd.jpg"
+        src="images/av1 (2).jpg"
         alt="Ảnh sự kiện 2"
         class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
         loading="lazy"
@@ -1166,7 +1181,7 @@
     <div class="pf w-full aspect-[4/3] overflow-hidden bg-black/40">
       <!-- SỬA: Đổi sang tên file ảnh thực tế trong thư mục images/ nếu có -->
       <img
-        src="images/tbt.jpg"
+        src="images/av1 (3).jpg"
         alt="Ảnh sự kiện 3"
         class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
         loading="lazy"
@@ -1180,7 +1195,7 @@
     <div class="pf w-full aspect-[4/3] overflow-hidden bg-black/40">
       <!-- SỬA: Đổi sang tên file ảnh thực tế trong thư mục images/ nếu có -->
       <img
-        src="images/kntcv.jpg"
+        src="images/av1 (4).jpg"
         alt="Ảnh sự kiện 4"
         class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
         loading="lazy"
@@ -1196,7 +1211,13 @@
       <!-- ═══ CONTACT / BOOKING ═══ -->
       <section
   id="contact"
-  class="relative min-h-screen flex flex-col justify-center py-16 md:py-24 overflow-hidden bg-gradient-to-br from-[#2b0907] via-[#4a0e0a] to-[#1a0504] text-white"
+  style="
+    background:
+      radial-gradient(ellipse at 25% 22%, rgba(212, 175, 55, 0.2), transparent 52%),
+      radial-gradient(ellipse at 78% 68%, rgba(245, 158, 11, 0.14), transparent 52%),
+      radial-gradient(circle at 50% 50%, #12100e 0%, #050507 75%, #030304 100%);
+  "
+  class="relative py-16 sm:py-24 overflow-hidden text-white"
 >
   <!-- Ánh sáng cam ấm đồng bộ -->
   <div
@@ -1215,16 +1236,7 @@
   <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 w-full">
     <!-- Tiêu đề -->
     <div class="mb-8 md:mb-12 text-center md:text-left">
-      <p
-        class="reveal text-xs md:text-sm font-semibold text-amber-300 tracking-[0.2em] uppercase mb-1.5"
-      >
-        Thông điệp &amp; Liên hệ
-      </p>
-      <h2
-        class="reveal d1 font-display font-extrabold text-2xl sm:text-4xl md:text-5xl uppercase tracking-wide bg-gradient-to-r from-amber-100 via-amber-300 to-orange-400 bg-clip-text text-transparent"
-      >
-        THÔNG ĐIỆP TỪ MC TÂY PHONG
-      </h2>
+      
     </div>
 
     <!-- Bố cục 2 cột: Ảnh MC bên trái - Thông điệp chạy chữ lặp lại bên phải -->
@@ -1237,8 +1249,8 @@
           >
             <!-- SỬA: Đổi tên file ảnh MC nếu bạn dùng ảnh khác trong thư mục images/ -->
             <img
-              src="images/td.jpg"
-              alt="MC Tây Phong"
+              src="images/TĐ.jpg"
+              alt="MC Tuyết Ngân"
               class="w-full h-full object-cover object-top"
               loading="lazy"
             />
@@ -1247,7 +1259,7 @@
             class="mt-2.5 sm:mt-3 text-center bg-black/35 border border-orange-400/30 rounded-xl py-1.5 sm:py-2 px-3 backdrop-blur-sm"
           >
             <span class="font-display font-bold text-amber-300 uppercase tracking-wider text-xs sm:text-sm">
-              MC TÂY PHONG
+              MC Tuyết Ngân
             </span>
           </div>
         </div>
@@ -1266,62 +1278,13 @@
             ></span>
           </blockquote>
 
-          <!-- Liên hệ nhanh -->
-          <div class="mt-6 pt-5 border-t border-orange-400/20 flex flex-col gap-3">
-            <a
-              href="mailto:tayphongevent@gmail.com"
-              class="group flex items-center gap-3 text-amber-50/85 hover:text-amber-300 transition-colors"
-            >
-              <span
-                class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center bg-orange-500/15 border border-orange-400/25 rounded-lg group-hover:bg-orange-500/25 transition-colors shrink-0"
-              >
-                <svg
-                  class="w-4 h-4 text-amber-300"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  />
-                </svg>
-              </span>
-              <span class="text-xs sm:text-sm break-all">tayphongevent@gmail.com</span>
-            </a>
-            <a
-              href="https://www.facebook.com/share/1Du4fcUdgt/"
-              rel="noopener noreferrer"
-              target="_blank"
-              class="group flex items-center gap-3 text-amber-50/85 hover:text-amber-300 transition-colors"
-            >
-              <span
-                class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center bg-orange-500/15 border border-orange-400/25 rounded-lg group-hover:bg-orange-500/25 transition-colors shrink-0"
-              >
-                <svg class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
-                  />
-                </svg>
-              </span>
-              <span class="text-xs sm:text-sm">FB : Phong Mien Tay</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     (function () {
       const targetEl = document.getElementById("mc-typewriter-text");
       if (!targetEl) return;
 
       const message =
-        "“Tôi không chỉ dẫn dắt chương trình, tôi mong muốn trở thành một phần trong những khoảnh khắc đáng nhớ của bạn.”";
+        "“Mang trong mình tinh thần năng động và sáng tạo, cùng với những kinh nghiệm dẫn dắt các chương trình lớn nhỏ, tôi luôn đặt sự chuyên nghiệp và tận tâm lên hàng đầu. Với chất riêng, sự linh hoạt trên sân khấu và nguồn năng lượng tích cực, tôi tin mình sẽ mang đến làn gió mới cho chương trình. Rất mong được đồng hành cùng anh/chị trong dự án lần này!”";
 
       const typeSpeed = 42;     // Tốc độ gõ từng ký tự (ms)
       const deleteSpeed = 20;   // Tốc độ xóa khi lặp lại (ms)
