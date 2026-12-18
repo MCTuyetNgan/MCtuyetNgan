@@ -1406,11 +1406,11 @@
 </div>
 
     <!-- [SỬA] Khối Clip sự kiện tỉ lệ dọc 9:16: phát inline trong khung, chặn tự bung fullscreen -->
+<!-- [SỬA] Tắt tự động phát: chỉ phát khi người dùng bấm trực tiếp vào video -->
 <div
   class="reveal d2 mt-6 sm:mt-8 rounded-2xl sm:rounded-3xl bg-white/80 border border-white/95 ring-1 ring-slate-300/80 p-4 sm:p-6 md:p-8 backdrop-blur-md shadow-[0_18px_45px_rgba(15,23,42,0.08)]"
 >
   <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
-    <!-- Cột thông tin & điều khiển -->
     <div class="md:col-span-6 lg:col-span-7 flex flex-col items-start text-left space-y-3 sm:space-y-4">
       <p class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-[0.2em] uppercase">
         Video Highlight •
@@ -1431,21 +1431,20 @@
       </div>
     </div>
 
-    <!-- Cột khung video dọc 9:16 -->
     <div class="md:col-span-6 lg:col-span-5 flex justify-center">
-      <!-- [SỬA] touch-pan-y giúp lướt ngang/dọc mượt hơn, không kẹt cử chỉ -->
       <div
         class="relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-[340px] aspect-[9/16] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-950 border-2 border-white/95 ring-1 ring-slate-300/90 shadow-[0_20px_48px_rgba(15,23,42,0.16)] touch-pan-y"
       >
-        <!-- [SỬA] Thêm webkit-playsinline + x-webkit-airplay="deny" + bỏ controls nếu không cần nút fullscreen mặc định -->
+        <!-- [SỬA] Bỏ autoplay, thêm controls để khách tự bấm; giữ playsinline để không bung full màn hình -->
         <video
           id="featured-event-video"
-          class="event-autoplay-video w-full h-full object-cover pointer-events-none"
+          class="w-full h-full object-cover"
           muted
           loop
           playsinline
           webkit-playsinline
-          disablepictureinpicture
+          controls
+          controlslist="nodownload"
           preload="metadata"
           poster="images/dsk2.jpg"
         >
@@ -1453,7 +1452,6 @@
           Trình duyệt của bạn không hỗ trợ phát video MP4.
         </video>
 
-        <!-- Giao diện chờ khi chưa có file MP4 trong thư mục images/ -->
         <div
           id="event-video-fallback"
           class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-slate-950/65 backdrop-blur-[2px] text-white pointer-events-none"
@@ -1467,7 +1465,7 @@
             Clip dọc 9:16
           </p>
           <p class="text-[11px] sm:text-xs text-slate-200 mt-1.5 leading-relaxed">
-            Thêm file <code class="px-1.5 py-0.5 rounded bg-white/15 text-white font-mono text-[10px]">images/clipsk.mp4</code> vào thư mục dự án để tự động phát khi lướt tới.
+            Thêm file <code class="px-1.5 py-0.5 rounded bg-white/15 text-white font-mono text-[10px]">images/clipsk.mp4</code> vào thư mục dự án.
           </p>
         </div>
       </div>
@@ -1523,66 +1521,62 @@
 </div>
 
     <script>
-      (function () {
-        const videos = Array.from(document.querySelectorAll(".event-autoplay-video"));
-        if (!videos.length) return;
+  (function () {
+    const videos = Array.from(document.querySelectorAll(".event-autoplay-video"));
+    if (!videos.length) return;
 
-        const mainVideo = document.getElementById("featured-event-video");
-        const muteBtn = document.getElementById("event-video-mute-btn");
-        const muteLabel = document.getElementById("event-video-mute-label");
-        const fallbackEl = document.getElementById("event-video-fallback");
+    const mainVideo = document.getElementById("featured-event-video");
+    const muteBtn = document.getElementById("event-video-mute-btn");
+    const muteLabel = document.getElementById("event-video-mute-label");
+    const fallbackEl = document.getElementById("event-video-fallback");
 
-        function updateMuteButton() {
-          if (!mainVideo || !muteLabel) return;
-          muteLabel.textContent = mainVideo.muted ? "Bật âm thanh" : "Tắt âm thanh";
+    function updateMuteButton() {
+      if (!mainVideo || !muteLabel) return;
+      muteLabel.textContent = mainVideo.muted ? "Bật âm thanh" : "Tắt âm thanh";
+    }
+
+    if (mainVideo) {
+      const sourceEl = mainVideo.querySelector("source");
+      mainVideo.addEventListener("loadeddata", () => {
+        if (fallbackEl) fallbackEl.classList.add("hidden");
+      });
+      if (sourceEl) {
+        sourceEl.addEventListener("error", () => {
+          if (fallbackEl) fallbackEl.classList.remove("hidden");
+        });
+      }
+      mainVideo.addEventListener("volumechange", updateMuteButton);
+    }
+
+    if (muteBtn && mainVideo) {
+      muteBtn.addEventListener("click", () => {
+        mainVideo.muted = !mainVideo.muted;
+        // [SỬA] Chỉ phát khi video đang chạy sẵn; không ép play() lúc bật tiếng khi cuộn
+        if (!mainVideo.muted && mainVideo.currentTime > 0 && mainVideo.paused) {
+          mainVideo.play().catch(() => {});
         }
+        updateMuteButton();
+      });
+    }
 
-        if (mainVideo) {
-          const sourceEl = mainVideo.querySelector("source");
-          mainVideo.addEventListener("loadeddata", () => {
-            if (fallbackEl) fallbackEl.classList.add("hidden");
-          });
-          if (sourceEl) {
-            sourceEl.addEventListener("error", () => {
-              if (fallbackEl) fallbackEl.classList.remove("hidden");
-            });
-          }
-          mainVideo.addEventListener("volumechange", updateMuteButton);
-        }
-
-        if (muteBtn && mainVideo) {
-          muteBtn.addEventListener("click", () => {
-            mainVideo.muted = !mainVideo.muted;
-            if (!mainVideo.muted && mainVideo.paused) {
-              mainVideo.play().catch(() => {});
+    // [SỬA] Bỏ IntersectionObserver tự gọi video.play() khi lướt tới; chỉ tạm dừng khi rời hẳn khung nhìn
+    if ("IntersectionObserver" in window) {
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target;
+            if (!entry.isIntersecting) {
+              video.pause();
             }
-            updateMuteButton();
           });
-        }
+        },
+        { threshold: 0 }
+      );
 
-        if ("IntersectionObserver" in window) {
-          const videoObserver = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                const video = entry.target;
-                if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
-                  video.play().catch(() => {
-                    video.muted = true;
-                    updateMuteButton();
-                    video.play().catch(() => {});
-                  });
-                } else {
-                  video.pause();
-                }
-              });
-            },
-            { threshold: [0, 0.35, 0.7] }
-          );
-
-          videos.forEach((video) => videoObserver.observe(video));
-        }
-      })();
-    </script>
+      videos.forEach((video) => videoObserver.observe(video));
+    }
+  })();
+</script>
     </div>
 </section>
 
