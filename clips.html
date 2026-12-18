@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Clip Dẫn Chương Trình — MC Tuyết Ngân</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* [THÊM] Ẩn thanh cuộn cho giống giao diện app TikTok */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      /* [THÊM] Đảm bảo mỗi video khớp đúng chiều cao màn hình điện thoại (kể cả Safari/Chrome) */
+      .clip-item {
+        height: 100dvh;
+      }
+    </style>
+  </head>
+
+  <body class="bg-black text-white overflow-hidden">
+    <!-- [THÊM] Thanh điều hướng nổi phía trên: nút Quay lại trang chính -->
+    <header
+      class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-4 py-3 bg-gradient-to-b from-black/70 to-transparent pointer-events-none"
+    >
+      <a
+        href="index.html#work"
+        class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white text-xs sm:text-sm font-medium transition"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"
+          />
+        </svg>
+        <span>Quay lại</span>
+      </a>
+      <span
+        class="text-xs sm:text-sm font-semibold tracking-wide text-white/90 drop-shadow"
+      >
+        MC Tuyết Ngân
+      </span>
+    </header>
+
+    <!-- [THÊM] Khung lướt dọc kiểu TikTok -->
+    <main
+      id="clip-feed"
+      class="h-[100dvh] w-full overflow-y-scroll snap-y snap-mandatory no-scrollbar bg-black"
+    >
+      <!-- [SỬA] Danh sách clip được render tự động từ mảng `clips` trong thẻ <script> bên dưới -->
+    </main>
+
+    <script>
+      // [SỬA] Thêm hoặc bớt đường dẫn video MP4 của bạn tại đây
+      const clips = [
+        {
+          src: "videos/clip1.mp4",
+          poster: "images/sk1.jpg",
+          title: "Year End Party — MỘC FnB",
+          desc: "Không khí khai mạc và kết nối khán giả tại tiệc tất niên.",
+        },
+        {
+          src: "videos/clip2.mp4",
+          poster: "images/sk.jpg",
+          title: "Sự kiện ra mắt sản phẩm — Panasonic",
+          desc: "Dẫn dắt chương trình chuyên nghiệp, chỉn chu từng phân đoạn.",
+        },
+        {
+          src: "videos/clip3.mp4",
+          poster: "images/dsk2.jpg",
+          title: "Gala & Hội thảo doanh nghiệp",
+          desc: "Chất giọng miền Nam truyền cảm, làm chủ sân khấu.",
+        },
+      ];
+
+      const feed = document.getElementById("clip-feed");
+
+      // [THÊM] Tạo từng khung video toàn màn hình
+      clips.forEach((clip, index) => {
+        const section = document.createElement("section");
+        section.className =
+          "clip-item relative w-full snap-start snap-always flex items-center justify-center bg-black";
+
+        section.innerHTML = `
+          <div class="relative w-full h-full max-w-[460px] mx-auto bg-black overflow-hidden">
+            <video
+              class="clip-video w-full h-full object-cover cursor-pointer"
+              src="${clip.src}"
+              poster="${clip.poster}"
+              playsinline
+              loop
+              muted
+              preload="metadata"
+            ></video>
+
+            <!-- Lớp phủ chữ bên dưới video -->
+            <div class="absolute inset-x-0 bottom-0 p-5 pb-8 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-slate-300 font-semibold mb-1">
+                Clip ${index + 1} / ${clips.length}
+              </p>
+              <h2 class="text-base sm:text-lg font-bold text-white leading-snug mb-1">
+                ${clip.title}
+              </h2>
+              <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
+                ${clip.desc}
+              </p>
+            </div>
+
+            <!-- Nút bật/tắt tiếng góc phải -->
+            <button
+              type="button"
+              class="mute-btn absolute right-4 bottom-24 z-20 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 border border-white/30 backdrop-blur-sm flex items-center justify-center text-white text-xs transition"
+              aria-label="Bật hoặc tắt âm thanh"
+            >
+              🔇
+            </button>
+          </div>
+        `;
+
+        feed.appendChild(section);
+      });
+
+      const videos = document.querySelectorAll(".clip-video");
+
+      // [THÊM] Bấm vào video để tạm dừng / phát tiếp
+      videos.forEach((video) => {
+        video.addEventListener("click", () => {
+          if (video.paused) {
+            video.play();
+          } else {
+            video.pause();
+          }
+        });
+
+        const btn = video.parentElement.querySelector(".mute-btn");
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          video.muted = !video.muted;
+          btn.textContent = video.muted ? "🔇" : "🔊";
+          if (video.paused) video.play();
+        });
+      });
+
+      // [THÊM] Tự động phát clip đang nằm giữa màn hình và dừng các clip khác
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target;
+            if (entry.isIntersecting) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.65 },
+      );
+
+      videos.forEach((video) => observer.observe(video));
+    </script>
+  </body>
+</html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" x-data="app()" :class="{'dark':dark}" class="scroll-smooth">
+<html lang="vi" x-data="app()" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -35,7 +35,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
       rel="stylesheet"
     />
 
@@ -45,10 +45,21 @@
         theme: {
           extend: {
             fontFamily: {
-              display: ['"Times New Roman"', "Times", "serif"],
-              body: ['"Times New Roman"', "Times", "serif"],
+              display: ['"Playfair Display"', '"Times New Roman"', "Times", "serif"],
+              body: ["Lora", '"Times New Roman"', "Times", "serif"],
             },
-            colors: { accent: "#FF6B2B", "accent-light": "#FF8F5C" },
+            colors: {
+              accent: "#334155",
+              "accent-light": "#64748b",
+              silver: {
+                50: "#fafbfd",
+                100: "#f1f5f9",
+                200: "#e2e8f0",
+                300: "#cbd5e1",
+                400: "#94a3b8",
+                500: "#64748b",
+              },
+            },
           },
         },
       };
@@ -61,20 +72,18 @@
         box-sizing: border-box;
       }
       html,
-      body,
+      body {
+        font-family: "Lora", "Times New Roman", Times, serif;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
       h1,
       h2,
       h3,
       h4,
-      h5,
-      h6,
-      p,
-      a,
-      span,
-      li,
-      button,
-      blockquote {
-        font-family: "Times New Roman", Times, serif !important;
+      .font-display {
+        font-family: "Playfair Display", "Times New Roman", Times, serif;
       }
       body {
         transition:
@@ -101,7 +110,7 @@
         background: transparent;
       }
       ::-webkit-scrollbar-thumb {
-        background: #ff6b2b;
+        background: linear-gradient(180deg, #cbd5e1, #64748b);
         border-radius: 99px;
       }
 
@@ -175,7 +184,7 @@
       /* photo frames */
       .pf {
         overflow: hidden;
-        background: #d4d4d8;
+        background: #e2e8f0;
       }
       .pf img {
         width: 100%;
@@ -202,19 +211,214 @@
       [x-cloak] {
         display: none !important;
       }
-      blockquote {
-    font-family: "Times New Roman", Times, serif !important;
-  }
+
+      /* page preloader */
+      #page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          radial-gradient(ellipse at 25% 25%, rgba(255, 255, 255, 0.98), transparent 55%),
+          radial-gradient(ellipse at 78% 72%, rgba(203, 213, 225, 0.55), transparent 52%),
+          linear-gradient(160deg, #ffffff 0%, #f1f5f9 55%, #dce4ee 100%);
+        transition:
+          opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+          visibility 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+          transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      #page-loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: scale(1.02);
+      }
+      .loader-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1.5rem;
+      }
+      .loader-emblem {
+        position: relative;
+        width: 74px;
+        height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.25rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.75);
+        box-shadow:
+          0 14px 35px rgba(15, 23, 42, 0.08),
+          inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+      .loader-ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        border: 1.5px solid rgba(148, 163, 184, 0.35);
+        border-top-color: #334155;
+        border-right-color: #94a3b8;
+        animation: loaderSpin 1.15s cubic-bezier(0.55, 0.2, 0.45, 0.8) infinite;
+      }
+      .loader-ring-inner {
+        position: absolute;
+        inset: 7px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-bottom-color: #64748b;
+        animation: loaderSpinReverse 1.8s linear infinite;
+      }
+      .loader-monogram {
+        font-family: "Playfair Display", "Times New Roman", Times, serif;
+        font-weight: 700;
+        font-size: 1.125rem;
+        letter-spacing: 0.08em;
+        color: #1e293b;
+      }
+      .loader-eyebrow {
+        font-family: "Lora", "Times New Roman", Times, serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #64748b;
+        margin-bottom: 0.45rem;
+      }
+      .loader-title {
+        font-family: "Playfair Display", "Times New Roman", Times, serif;
+        font-size: clamp(1.5rem, 4vw, 2.25rem);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.25;
+        padding-bottom: 0.1rem;
+        background: linear-gradient(110deg, #0f172a 20%, #64748b 45%, #0f172a 70%);
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: loaderShine 2s linear infinite;
+        margin: 0;
+      }
+      .loader-bar {
+        width: 190px;
+        height: 2px;
+        border-radius: 9999px;
+        background: rgba(148, 163, 184, 0.32);
+        overflow: hidden;
+        margin-top: 1.15rem;
+      }
+      .loader-bar-fill {
+        width: 0%;
+        height: 100%;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #94a3b8, #334155, #64748b);
+        animation: loaderProgress 3.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+      }
+      .loader-sub {
+        font-family: "Lora", "Times New Roman", Times, serif;
+        font-size: 0.78rem;
+        font-style: italic;
+        color: #64748b;
+        margin-top: 0.75rem;
+      }
+      @keyframes loaderSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes loaderSpinReverse {
+        to {
+          transform: rotate(-360deg);
+        }
+      }
+      @keyframes loaderShine {
+        to {
+          background-position: 220% center;
+        }
+      }
+      @keyframes loaderProgress {
+        0% {
+          width: 0%;
+        }
+        65% {
+          width: 78%;
+        }
+        100% {
+          width: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .loader-ring,
+        .loader-ring-inner,
+        .loader-title,
+        .loader-bar-fill {
+          animation: none;
+        }
+        .loader-bar-fill {
+          width: 100%;
+        }
+      }
     </style>
   </head>
 
   <body
-    class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased"
+    class="bg-slate-50 text-slate-900 antialiased"
   >
+    <!-- ═══ LOADING SCREEN ═══ -->
+    <div id="page-loader" role="status" aria-live="polite" aria-label="Đang tải trang">
+      <div class="loader-inner">
+        <div class="loader-emblem" aria-hidden="true">
+          <div class="loader-ring"></div>
+          <div class="loader-ring-inner"></div>
+          <span class="loader-monogram">TN</span>
+        </div>
+        <p class="loader-eyebrow">MC • Event Host</p>
+        <p class="loader-title">MC Tuyết Ngân</p>
+        <div class="loader-bar" aria-hidden="true">
+          <div class="loader-bar-fill"></div>
+        </div>
+        <p class="loader-sub">Đang chuẩn bị không gian sự kiện...</p>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var loader = document.getElementById("page-loader");
+        if (!loader) return;
+        var startTime = Date.now();
+        var minDuration = 3600;
+        var done = false;
+
+        document.documentElement.style.overflow = "hidden";
+
+        function hideLoader() {
+          if (done) return;
+          done = true;
+          loader.classList.add("is-done");
+          document.documentElement.style.overflow = "";
+          setTimeout(function () {
+            loader.style.display = "none";
+          }, 600);
+        }
+
+        window.addEventListener("load", function () {
+          var elapsed = Date.now() - startTime;
+          var remaining = Math.max(0, minDuration - elapsed);
+          setTimeout(hideLoader, remaining);
+        });
+
+        setTimeout(hideLoader, 5000);
+      })();
+    </script>
+
     <!-- ═══ NAV ═══ -->
     <header
       class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
-      :class="sc?'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5':''"
+      :class="sc?'bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-[0_8px_24px_rgba(15,23,42,0.06)]':''"
     >
       <nav
         class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"
@@ -224,75 +428,57 @@
           href="#hero"
           class="font-display font-bold text-xl tracking-tight relative z-10"
         >
-          <span class="text-zinc-900 dark:text-white">MC Tuyết Ngân</span>
+          <span class="bg-gradient-to-r from-slate-950 via-slate-700 to-slate-500 bg-clip-text text-transparent">MC Tuyết Ngân</span>
         </a>
 
         <ul class="hidden md:flex items-center gap-8 text-sm" role="list">
           <li>
             <a
               href="#hero"
-              class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
-              :class="s==='services'?'on !text-zinc-900 dark:!text-white':''"
+              class="nl text-slate-600 hover:text-slate-950 transition-colors"
+              :class="s==='hero'?'on !text-slate-950':''"
               >Thông tin cá nhân</a
             >
           </li>
           <li>
             <a
               href="#services"
-              class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
-              :class="s==='blog'?'on !text-zinc-900 dark:!text-white':''"
+              class="nl text-slate-600 hover:text-slate-950 transition-colors"
+              :class="s==='services'?'on !text-slate-950':''"
               >khách hàng và đối tác</a
             >
           </li>
           <li>
             <a
               href="#reviews"
-              class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
-              :class="s==='blog'?'on !text-zinc-900 dark:!text-white':''"
+              class="nl text-slate-600 hover:text-slate-950 transition-colors"
+              :class="s==='reviews'?'on !text-slate-950':''"
               >sự kiện và hội thảo</a
             >
           </li>
           <li>
             <a
               href="#work"
-              class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
-              :class="s==='work'?'on !text-zinc-900 dark:!text-white':''"
+              class="nl text-slate-600 hover:text-slate-950 transition-colors"
+              :class="s==='work'?'on !text-slate-950':''"
               >Sự kiện tiêu biểu</a
             >
           </li>
           <li>
             <a
               href="#contact"
-              class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
-              :class="s==='contact'?'on !text-zinc-900 dark:!text-white':''"
+              class="nl text-slate-600 hover:text-slate-950 transition-colors"
+              :class="s==='contact'?'on !text-slate-950':''"
               >Lời kết</a
             >
           </li>
         </ul>
 
         <div class="flex items-center gap-3">
-          <!-- dark toggle -->
-          <!-- booking -->
-          <a
-            <svg
-              class="w-3.5 h-3.5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </a>
           <!-- hamburger -->
           <button
             @click="mm=!mm"
-            class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800"
+            class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-slate-300 bg-white/80 text-slate-800 hover:bg-white transition-colors shadow-sm"
             :aria-expanded="mm"
             aria-label="Mở menu"
           >
@@ -340,7 +526,7 @@
         x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100 translate-y-0"
         x-transition:leave-end="opacity-0 -translate-y-2"
-        class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900"
+        class="md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-lg"
       >
         <ul
           class="flex flex-col px-6 py-5 gap-4 text-sm font-medium"
@@ -350,7 +536,7 @@
             <a
               href="#hero"
               @click="mm=false"
-              class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors"
+              class="block text-slate-700 hover:text-slate-950 transition-colors"
               >Thông tin cá nhân</a
             >
           </li>
@@ -358,7 +544,7 @@
             <a
               href="#services"
               @click="mm=false"
-              class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors"
+              class="block text-slate-700 hover:text-slate-950 transition-colors"
               >khách hàng và đối tác</a
             >
           </li>
@@ -366,7 +552,7 @@
             <a
               href="#reviews"
               @click="mm=false"
-              class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors"
+              class="block text-slate-700 hover:text-slate-950 transition-colors"
               >Sự kiện và hội thảo</a
             >
           </li>
@@ -374,7 +560,7 @@
             <a
               href="#work"
               @click="mm=false"
-              class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors"
+              class="block text-slate-700 hover:text-slate-950 transition-colors"
               >Sự kiện tiêu biểu</a
             >
           </li>
@@ -382,7 +568,7 @@
             <a
               href="#contact"
               @click="mm=false"
-              class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors"
+              class="block text-slate-700 hover:text-slate-950 transition-colors"
               >Lời kết</a
             >
           </li>
@@ -398,19 +584,20 @@
         id="hero"
         style="
           background:
-            radial-gradient(ellipse at 20% 25%, rgba(255, 255, 255, 0.95), transparent 52%),
+            radial-gradient(ellipse at 18% 22%, rgba(255, 255, 255, 0.98), transparent 54%),
             radial-gradient(ellipse at 82% 20%, rgba(203, 213, 225, 0.55), transparent 50%),
-            linear-gradient(160deg, #f8fafc 0%, #e2e8f0 55%, #cbd5e1 100%);
+            radial-gradient(ellipse at 50% 90%, rgba(226, 232, 240, 0.65), transparent 55%),
+            linear-gradient(160deg, #ffffff 0%, #f1f5f9 52%, #dce4ee 100%);
         "
-        class="relative min-h-[82svh] md:min-h-[88vh] flex items-center pt-20 pb-12 md:py-20 overflow-hidden text-zinc-900"
+        class="relative min-h-[82svh] md:min-h-[88vh] flex items-center pt-20 pb-12 md:py-20 overflow-hidden text-slate-900"
       >
         <!-- Quầng sáng bạc mềm -->
         <div
-          class="absolute top-14 left-6 w-64 h-64 bg-white/75 rounded-full blur-3xl pointer-events-none"
+          class="absolute top-14 left-6 w-64 h-64 bg-white/85 rounded-full blur-3xl pointer-events-none"
           aria-hidden="true"
         ></div>
         <div
-          class="absolute bottom-14 right-6 w-72 h-72 bg-slate-300/60 rounded-full blur-3xl pointer-events-none"
+          class="absolute bottom-14 right-6 w-72 h-72 bg-slate-300/50 rounded-full blur-3xl pointer-events-none"
           aria-hidden="true"
         ></div>
 
@@ -420,16 +607,16 @@
           aria-hidden="true"
         >
           <div
-            class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-300/60 via-white/30 to-transparent"
+            class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-300/50 via-white/40 to-transparent"
           ></div>
           <div
             class="absolute -left-10 -right-10 bottom-6 h-[2px] -rotate-2 bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_0_14px_rgba(148,163,184,0.65)]"
           ></div>
           <div
-            class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-slate-400/75 to-transparent shadow-[0_0_10px_rgba(100,116,139,0.45)]"
+            class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-slate-400/70 to-transparent shadow-[0_0_10px_rgba(100,116,139,0.4)]"
           ></div>
           <div
-            class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-white/80 to-transparent"
+            class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-white/90 to-transparent"
           ></div>
         </div>
 
@@ -440,7 +627,7 @@
       <div class="reveal d1 col-span-5 md:col-span-5 flex justify-center md:justify-end">
         <div class="relative w-full max-w-[215px] sm:max-w-xs md:max-w-[340px]">
           <div
-            class="rounded-2xl md:rounded-3xl overflow-hidden border border-amber-400/45 shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-black/60 aspect-[2/3] md:aspect-[3/4]"
+            class="rounded-2xl md:rounded-3xl overflow-hidden border-2 border-white/95 ring-1 ring-slate-300/90 shadow-[0_22px_50px_rgba(15,23,42,0.14)] bg-white/80 aspect-[2/3] md:aspect-[3/4]"
           >
             <img
               src="images/tt.jpg"
@@ -450,7 +637,7 @@
             />
           </div>
           <div
-            class="hidden md:block absolute -bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-full shadow-lg"
+            class="hidden md:block absolute -bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap bg-gradient-to-r from-slate-900 via-slate-800 to-slate-700 text-white border border-white/40 font-display font-bold text-xs uppercase tracking-wider px-4 py-2 rounded-full shadow-[0_10px_25px_rgba(15,23,42,0.22)]"
           >
             Nhận lịch toàn khu vực
           </div>
@@ -463,66 +650,66 @@
       >
         <div>
           <p
-            class="text-[11px] sm:text-sm tracking-[0.15em] md:tracking-[0.24em] text-amber-300 uppercase mb-1 md:mb-2 font-semibold"
+            class="text-[11px] sm:text-sm tracking-[0.15em] md:tracking-[0.24em] text-slate-500 uppercase mb-1 md:mb-2 font-semibold"
           >
             Thông tin cá nhân
           </p>
 
           <h1
-            class="font-display font-extrabold text-[22px] sm:text-4xl md:text-5xl lg:text-[54px] tracking-wide bg-gradient-to-r from-amber-100 via-amber-300 to-yellow-500 bg-clip-text text-transparent leading-tight drop-shadow-[0_4px_18px_rgba(245,158,11,0.25)] mb-1.5 md:mb-2"
+            class="font-display font-bold text-[22px] sm:text-4xl md:text-5xl lg:text-[54px] tracking-wide bg-gradient-to-r from-slate-950 via-slate-700 to-slate-500 bg-clip-text text-transparent leading-[1.2] pb-0.5 drop-shadow-[0_2px_12px_rgba(255,255,255,0.85)] mb-1.5 md:mb-2"
           >
             Lê Thị Tuyết Ngân
           </h1>
 
-          <p class="text-xs sm:text-base md:text-lg text-zinc-200 font-medium">
-            Chất giọng: <strong class="font-semibold text-amber-300">Miền Nam</strong>
+          <p class="text-xs sm:text-base md:text-lg text-slate-700 font-medium">
+            Chất giọng: <strong class="font-semibold text-slate-950">Miền Nam</strong>
           </p>
         </div>
 
         <div
-          class="inline-flex items-center justify-start gap-3 sm:gap-5 px-3.5 py-2 md:px-5 md:py-2.5 rounded-xl md:rounded-2xl bg-white/[0.04] border border-amber-400/40 backdrop-blur-md shadow-[0_0_25px_rgba(245,158,11,0.1)]"
+          class="inline-flex items-center justify-start gap-3 sm:gap-5 px-3.5 py-2 md:px-5 md:py-2.5 rounded-xl md:rounded-2xl bg-white/80 border border-white ring-1 ring-slate-300/80 backdrop-blur-md shadow-[0_8px_24px_rgba(100,116,139,0.14)]"
         >
           <span
-            class="font-display font-bold text-xs sm:text-base md:text-lg tracking-wider text-white"
+            class="font-display font-bold text-xs sm:text-base md:text-lg tracking-wider text-slate-900"
           >
-            <span class="text-amber-300 mr-0.5">H</span> 1m58
+            <span class="text-slate-500 mr-0.5">H</span> 1m58
           </span>
-          <span class="h-3.5 md:h-4 w-[1px] bg-amber-400/40"></span>
+          <span class="h-3.5 md:h-4 w-[1px] bg-slate-300"></span>
           <span
-            class="font-display font-bold text-xs sm:text-base md:text-lg tracking-wider text-white"
+            class="font-display font-bold text-xs sm:text-base md:text-lg tracking-wider text-slate-900"
           >
-            <span class="text-amber-300 mr-0.5">W</span> 45kg
+            <span class="text-slate-500 mr-0.5">W</span> 45kg
           </span>
         </div>
 
         <div class="grid grid-cols-2 gap-2 md:gap-3 w-full max-w-lg pt-0.5">
           <div
-            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-[8.5px] sm:text-xs leading-tight uppercase tracking-tight sm:tracking-wide text-center flex items-center justify-center shadow-[0_4px_15px_rgba(245,158,11,0.22)]"
+            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-br from-white via-slate-100 to-slate-200/95 text-slate-800 border border-white/95 ring-1 ring-slate-300/80 font-body font-semibold text-[10px] sm:text-xs leading-snug uppercase tracking-wide text-center flex items-center justify-center shadow-[0_4px_14px_rgba(100,116,139,0.12)]"
           >
             MC Hội nghị - Hội thảo
           </div>
           <div
-            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-[8.5px] sm:text-xs leading-tight uppercase tracking-tight sm:tracking-wide text-center flex items-center justify-center shadow-[0_4px_15px_rgba(245,158,11,0.22)]"
+            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-br from-white via-slate-100 to-slate-200/95 text-slate-800 border border-white/95 ring-1 ring-slate-300/80 font-body font-semibold text-[10px] sm:text-xs leading-snug uppercase tracking-wide text-center flex items-center justify-center shadow-[0_4px_14px_rgba(100,116,139,0.12)]"
           >
             Show Host
           </div>
           <div
-            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-[8.5px] sm:text-xs leading-tight uppercase tracking-tight sm:tracking-wide text-center flex items-center justify-center shadow-[0_4px_15px_rgba(245,158,11,0.22)]"
+            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-br from-white via-slate-100 to-slate-200/95 text-slate-800 border border-white/95 ring-1 ring-slate-300/80 font-body font-semibold text-[10px] sm:text-xs leading-snug uppercase tracking-wide text-center flex items-center justify-center shadow-[0_4px_14px_rgba(100,116,139,0.12)]"
           >
             Host Livestream
           </div>
           <div
-            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-[8.5px] sm:text-xs leading-tight uppercase tracking-tight sm:tracking-wide text-center flex items-center justify-center shadow-[0_4px_15px_rgba(245,158,11,0.22)]"
+            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-br from-white via-slate-100 to-slate-200/95 text-slate-800 border border-white/95 ring-1 ring-slate-300/80 font-body font-semibold text-[10px] sm:text-xs leading-snug uppercase tracking-wide text-center flex items-center justify-center shadow-[0_4px_14px_rgba(100,116,139,0.12)]"
           >
             Gala - Event
           </div>
           <div
-            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-[8.5px] sm:text-xs leading-tight uppercase tracking-tight sm:tracking-wide text-center flex items-center justify-center shadow-[0_4px_15px_rgba(245,158,11,0.22)]"
+            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-br from-white via-slate-100 to-slate-200/95 text-slate-800 border border-white/95 ring-1 ring-slate-300/80 font-body font-semibold text-[10px] sm:text-xs leading-snug uppercase tracking-wide text-center flex items-center justify-center shadow-[0_4px_14px_rgba(100,116,139,0.12)]"
           >
             Review
           </div>
           <div
-            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-500 text-zinc-950 font-display font-bold text-[8.5px] sm:text-xs leading-tight uppercase tracking-tight sm:tracking-wide text-center flex items-center justify-center shadow-[0_4px_15px_rgba(245,158,11,0.22)]"
+            class="px-2 py-2.5 md:px-4 md:py-3 rounded-lg md:rounded-xl bg-gradient-to-br from-white via-slate-100 to-slate-200/95 text-slate-800 border border-white/95 ring-1 ring-slate-300/80 font-body font-semibold text-[10px] sm:text-xs leading-snug uppercase tracking-wide text-center flex items-center justify-center shadow-[0_4px_14px_rgba(100,116,139,0.12)]"
           >
             Giáo viên đào tạo MC nhí
           </div>
@@ -531,13 +718,13 @@
         <div class="flex flex-wrap justify-start gap-2 md:gap-3 pt-1">
           <a
             href="#services"
-            class="inline-flex items-center justify-center bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 text-zinc-950 font-semibold px-3.5 py-2 md:px-6 md:py-3 rounded-full hover:brightness-110 transition-all text-[10px] sm:text-sm shadow-[0_8px_24px_rgba(245,158,11,0.28)]"
+            class="shimmer inline-flex items-center justify-center bg-gradient-to-r from-slate-900 via-slate-800 to-slate-700 text-white border border-slate-500/30 font-semibold px-3.5 py-2 md:px-6 md:py-3 rounded-full hover:brightness-110 transition-all text-[11px] sm:text-sm shadow-[0_10px_24px_rgba(15,23,42,0.18)]"
           >
             Khách hàng &amp; đối tác
           </a>
           <a
             href="#work"
-            class="inline-flex items-center justify-center border border-amber-400/50 bg-white/[0.04] text-amber-100 font-medium px-3.5 py-2 md:px-6 md:py-3 rounded-full hover:bg-amber-400/10 transition-colors text-[10px] sm:text-sm"
+            class="inline-flex items-center justify-center border border-slate-300 bg-white/85 text-slate-800 font-medium px-3.5 py-2 md:px-6 md:py-3 rounded-full hover:bg-white hover:border-slate-400 transition-colors text-[11px] sm:text-sm shadow-sm"
           >
             Sự kiện đã dẫn
           </a>
@@ -552,19 +739,19 @@
   id="services"
  style="
           background:
-            radial-gradient(ellipse at 78% 28%, rgba(192, 184, 184, 0.9), transparent 54%),
+            radial-gradient(ellipse at 78% 28%, rgba(255, 255, 255, 0.94), transparent 54%),
             radial-gradient(ellipse at 22% 24%, rgba(203, 213, 225, 0.55), transparent 54%),
-            linear-gradient(175deg, #f1f5f9 0%, #e2e8f0 60%, #cbd5e1 100%);
+            linear-gradient(175deg, #f8fafc 0%, #e6ecf3 58%, #d5dee9 100%);
         "
-        class="relative min-h-[86svh] md:min-h-[92vh] flex flex-col justify-between py-10 sm:py-20 md:py-24 overflow-hidden text-zinc-900"
+        class="relative min-h-[86svh] md:min-h-[92vh] flex flex-col justify-between py-10 sm:py-20 md:py-24 overflow-hidden text-slate-900"
       >
         <!-- Quầng sáng bạc mềm -->
         <div
-          class="absolute top-12 right-6 w-72 h-72 bg-white/75 rounded-full blur-3xl pointer-events-none"
+          class="absolute top-12 right-6 w-72 h-72 bg-white/80 rounded-full blur-3xl pointer-events-none"
           aria-hidden="true"
         ></div>
         <div
-          class="absolute bottom-14 left-6 w-72 h-72 bg-slate-300/60 rounded-full blur-3xl pointer-events-none"
+          class="absolute bottom-14 left-6 w-72 h-72 bg-slate-300/50 rounded-full blur-3xl pointer-events-none"
           aria-hidden="true"
         ></div>
 
@@ -574,16 +761,16 @@
           aria-hidden="true"
         >
           <div
-            class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-300/60 via-white/30 to-transparent"
+            class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-300/50 via-white/40 to-transparent"
           ></div>
           <div
             class="absolute -left-10 -right-10 bottom-6 h-[2px] -rotate-2 bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_0_14px_rgba(148,163,184,0.65)]"
           ></div>
           <div
-            class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-slate-400/75 to-transparent shadow-[0_0_10px_rgba(100,116,139,0.45)]"
+            class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-slate-400/70 to-transparent shadow-[0_0_10px_rgba(100,116,139,0.4)]"
           ></div>
           <div
-            class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-white/80 to-transparent"
+            class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-white/90 to-transparent"
           ></div>
         </div>
 
@@ -603,19 +790,19 @@
       <div class="reveal d1 col-span-7 md:col-span-8 flex flex-col justify-between gap-4 sm:gap-6">
         <div class="flex items-center gap-2.5 sm:gap-4">
           <span
-            class="font-display font-extrabold text-4xl sm:text-6xl md:text-7xl leading-none bg-gradient-to-b from-amber-200 via-amber-400 to-yellow-600 bg-clip-text text-transparent drop-shadow-[0_4px_18px_rgba(245,158,11,0.35)]"
+            class="font-display font-bold text-4xl sm:text-6xl md:text-7xl leading-none bg-gradient-to-b from-slate-950 via-slate-700 to-slate-400 bg-clip-text text-transparent drop-shadow-[0_2px_12px_rgba(255,255,255,0.8)]"
           >
             50+
           </span>
           <h2
-  class="font-display font-bold text-xs sm:text-2xl md:text-3xl uppercase tracking-wider text-amber-500 leading-snug"
+  class="font-display font-bold text-xs sm:text-2xl md:text-3xl uppercase tracking-wider text-slate-800 leading-snug"
 >
   QUÝ KHÁCH HÀNG - ĐỐI TÁC
 </h2>
         </div>
 
         <div
-          class="w-full flex-1 flex items-center justify-center rounded-2xl md:rounded-3xl overflow-hidden border border-amber-400/40 bg-black/45 shadow-[0_18px_45px_rgba(0,0,0,0.8)] p-2 sm:p-4 md:p-5"
+          class="w-full flex-1 flex items-center justify-center rounded-2xl md:rounded-3xl overflow-hidden border-2 border-white/95 ring-1 ring-slate-300/90 bg-zinc-950 shadow-[0_20px_48px_rgba(15,23,42,0.15)] p-2 sm:p-4 md:p-5"
         >
           <img
             src="images/logo.jpg"
@@ -626,10 +813,10 @@
         </div>
 
         <div
-          class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white/[0.04] border border-amber-400/25 text-[10px] sm:text-xs text-amber-100/90"
+          class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white/80 border border-white/95 ring-1 ring-slate-300/75 text-[10px] sm:text-xs text-slate-700 shadow-sm"
         >
           <span>Thương hiệu lớn • Trung tâm thương mại • F&amp;B • Sự kiện</span>
-          <span class="font-semibold text-amber-300">Đồng hành lâu dài</span>
+          <span class="font-semibold text-slate-950">Đồng hành lâu dài</span>
         </div>
       </div>
 
@@ -637,7 +824,7 @@
       <div class="reveal d2 col-span-5 md:col-span-4 flex justify-center md:justify-end">
         <div class="relative w-full h-full max-w-[215px] sm:max-w-xs md:max-w-[350px] flex">
           <div
-            class="w-full h-full min-h-[250px] sm:min-h-[380px] rounded-2xl md:rounded-3xl overflow-hidden border border-amber-400/45 shadow-[0_20px_50px_rgba(0,0,0,0.9)] bg-black/60"
+            class="w-full h-full min-h-[250px] sm:min-h-[380px] rounded-2xl md:rounded-3xl overflow-hidden border-2 border-white/95 ring-1 ring-slate-300/90 shadow-[0_20px_50px_rgba(15,23,42,0.14)] bg-white/80"
           >
             <img
               src="images/avc.jpg"
@@ -664,19 +851,19 @@
         id="reviews"
         style="
           background:
-            radial-gradient(ellipse at 25% 22%, rgba(255, 255, 255, 0.9), transparent 52%),
+            radial-gradient(ellipse at 25% 22%, rgba(255, 255, 255, 0.95), transparent 52%),
             radial-gradient(ellipse at 78% 68%, rgba(203, 213, 225, 0.55), transparent 52%),
-            linear-gradient(175deg, #f8fafc 0%, #e2e8f0 60%, #cbd5e1 100%);
+            linear-gradient(175deg, #fcfdff 0%, #eaf0f6 60%, #d8e1ec 100%);
         "
-        class="relative py-16 sm:py-24 overflow-hidden text-zinc-900"
+        class="relative py-16 sm:py-24 overflow-hidden text-slate-900"
       >
         <!-- Quầng sáng bạc mềm -->
         <div
-          class="absolute top-16 left-6 w-72 h-72 bg-white/75 rounded-full blur-3xl pointer-events-none"
+          class="absolute top-16 left-6 w-72 h-72 bg-white/80 rounded-full blur-3xl pointer-events-none"
           aria-hidden="true"
         ></div>
         <div
-          class="absolute bottom-20 right-6 w-72 h-72 bg-slate-300/60 rounded-full blur-3xl pointer-events-none"
+          class="absolute bottom-20 right-6 w-72 h-72 bg-slate-300/50 rounded-full blur-3xl pointer-events-none"
           aria-hidden="true"
         ></div>
 
@@ -686,16 +873,16 @@
           aria-hidden="true"
         >
           <div
-            class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-300/60 via-white/30 to-transparent"
+            class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-300/50 via-white/40 to-transparent"
           ></div>
           <div
             class="absolute -left-10 -right-10 bottom-6 h-[2px] -rotate-2 bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_0_14px_rgba(148,163,184,0.65)]"
           ></div>
           <div
-            class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-slate-400/75 to-transparent shadow-[0_0_10px_rgba(100,116,139,0.45)]"
+            class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-slate-400/70 to-transparent shadow-[0_0_10px_rgba(100,116,139,0.4)]"
           ></div>
           <div
-            class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-white/80 to-transparent"
+            class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-white/90 to-transparent"
           ></div>
         </div>
 
@@ -703,12 +890,12 @@
     <!-- Tiêu đề section -->
     <div class="mb-8 sm:mb-12 text-center md:text-left">
       <p
-        class="reveal text-[11px] sm:text-xs md:text-sm font-semibold text-amber-300 tracking-[0.22em] uppercase mb-1.5"
+        class="reveal text-[11px] sm:text-xs md:text-sm font-semibold text-slate-600 tracking-[0.22em] uppercase mb-1.5"
       >
         Hình ảnh thực tế dẫn chương trình
       </p>
       <h2
-        class="reveal d1 font-display font-extrabold text-2xl sm:text-4xl md:text-5xl uppercase tracking-wide bg-gradient-to-r from-amber-100 via-amber-300 to-yellow-500 bg-clip-text text-transparent"
+        class="reveal d1 font-display font-bold text-2xl sm:text-4xl md:text-5xl uppercase tracking-wide bg-gradient-to-r from-slate-950 via-slate-700 to-slate-500 bg-clip-text text-transparent leading-[1.2] pb-0.5"
       >
         Sự kiện và Hội thảo
       </h2>
@@ -718,7 +905,7 @@
     <div class="space-y-8 sm:space-y-12">
       <!-- BLOCK 1: Mẫu giống ảnh bạn gửi (Cụm ảnh trái + Tiêu đề sự kiện + Ảnh dọc bên phải) -->
       <article
-        class="reveal d1 rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-amber-400/30 p-2.5 sm:p-5 backdrop-blur-sm shadow-[0_18px_45px_rgba(0,0,0,0.8)]"
+        class="reveal d1 rounded-2xl sm:rounded-3xl bg-white/75 border border-white/95 ring-1 ring-slate-300/75 p-2.5 sm:p-5 backdrop-blur-md shadow-[0_18px_45px_rgba(15,23,42,0.08)]"
       >
         <div class="grid grid-cols-12 gap-2 sm:gap-4 items-stretch">
           <!-- Cụm bên trái: 2 hàng ảnh + tiêu đề sự kiện -->
@@ -727,7 +914,7 @@
             <div class="grid grid-cols-12 gap-2 sm:gap-3 items-stretch">
               <button
                 type="button"
-                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-slate-200/90 hover:border-slate-500 bg-slate-100 shadow-sm cursor-zoom-in focus:outline-none transition-colors"
                 aria-label="Phóng to ảnh sự kiện 1"
               >
                 <div class="w-full h-full min-h-[92px] sm:min-h-[165px] aspect-[3/4] overflow-hidden">
@@ -742,7 +929,7 @@
 
               <button
                 type="button"
-                class="event-open-btn col-span-8 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                class="event-open-btn col-span-8 group rounded-lg sm:rounded-xl overflow-hidden border border-slate-200/90 hover:border-slate-500 bg-slate-100 shadow-sm cursor-zoom-in focus:outline-none transition-colors"
                 aria-label="Phóng to ảnh sự kiện 2"
               >
                 <div class="w-full h-full min-h-[92px] sm:min-h-[165px] aspect-[16/10] overflow-hidden">
@@ -760,7 +947,7 @@
             <div class="grid grid-cols-12 gap-2 sm:gap-3 items-stretch">
               <button
                 type="button"
-                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-slate-200/90 hover:border-slate-500 bg-slate-100 shadow-sm cursor-zoom-in focus:outline-none transition-colors"
                 aria-label="Phóng to ảnh sự kiện 3"
               >
                 <div class="w-full h-full min-h-[82px] sm:min-h-[135px] aspect-[4/3] overflow-hidden">
@@ -775,7 +962,7 @@
 
               <button
                 type="button"
-                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-slate-200/90 hover:border-slate-500 bg-slate-100 shadow-sm cursor-zoom-in focus:outline-none transition-colors"
                 aria-label="Phóng to ảnh sự kiện 4"
               >
                 <div class="w-full h-full min-h-[82px] sm:min-h-[135px] aspect-[4/3] overflow-hidden">
@@ -790,7 +977,7 @@
 
               <button
                 type="button"
-                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-slate-200/90 hover:border-slate-500 bg-slate-100 shadow-sm cursor-zoom-in focus:outline-none transition-colors"
                 aria-label="Phóng to ảnh sự kiện 5"
               >
                 <div class="w-full h-full min-h-[82px] sm:min-h-[135px] aspect-[4/3] overflow-hidden">
@@ -807,7 +994,7 @@
             <!-- Tên sự kiện & đơn vị -->
             <div class="pt-1 sm:pt-2 px-0.5">
               <h3
-                class="font-display font-extrabold text-xs sm:text-xl md:text-2xl uppercase tracking-wide text-amber-300 leading-tight"
+                class="font-display font-bold text-xs sm:text-xl md:text-2xl uppercase tracking-wide text-slate-900 leading-tight"
               >
             </div>
           </div>
@@ -816,7 +1003,7 @@
           <div class="col-span-4 flex">
             <button
               type="button"
-              class="event-open-btn w-full h-full group rounded-xl sm:rounded-2xl overflow-hidden border border-amber-400/35 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+              class="event-open-btn w-full h-full group rounded-xl sm:rounded-2xl overflow-hidden border border-slate-300/90 hover:border-slate-600 bg-slate-100 shadow-md cursor-zoom-in focus:outline-none transition-colors"
               aria-label="Phóng to ảnh MC nổi bật"
             >
               <div class="w-full h-full min-h-[210px] sm:min-h-[340px] aspect-[2/3] overflow-hidden">
@@ -834,14 +1021,14 @@
 
       <!-- BLOCK 2: Nhân bản tương tự cho sự kiện / hội thảo tiếp theo -->
       <article
-        class="reveal d2 rounded-2xl sm:rounded-3xl bg-white/[0.03] border border-amber-400/30 p-2.5 sm:p-5 backdrop-blur-sm shadow-[0_18px_45px_rgba(0,0,0,0.8)]"
+        class="reveal d2 rounded-2xl sm:rounded-3xl bg-white/75 border border-white/95 ring-1 ring-slate-300/75 p-2.5 sm:p-5 backdrop-blur-md shadow-[0_18px_45px_rgba(15,23,42,0.08)]"
       >
         <div class="grid grid-cols-12 gap-2 sm:gap-4 items-stretch">
           <div class="col-span-8 flex flex-col justify-between gap-2 sm:gap-3">
             <div class="grid grid-cols-12 gap-2 sm:gap-3 items-stretch">
               <button
                 type="button"
-                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-slate-200/90 hover:border-slate-500 bg-slate-100 shadow-sm cursor-zoom-in focus:outline-none transition-colors"
                 aria-label="Phóng to ảnh hội thảo 1"
               >
                 <div class="w-full h-full min-h-[92px] sm:min-h-[165px] aspect-[3/4] overflow-hidden">
@@ -856,7 +1043,7 @@
 
               <button
                 type="button"
-                class="event-open-btn col-span-8 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                class="event-open-btn col-span-8 group rounded-lg sm:rounded-xl overflow-hidden border border-slate-200/90 hover:border-slate-500 bg-slate-100 shadow-sm cursor-zoom-in focus:outline-none transition-colors"
                 aria-label="Phóng to ảnh hội thảo 2"
               >
                 <div class="w-full h-full min-h-[92px] sm:min-h-[165px] aspect-[16/10] overflow-hidden">
@@ -873,7 +1060,7 @@
             <div class="grid grid-cols-12 gap-2 sm:gap-3 items-stretch">
               <button
                 type="button"
-                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-slate-200/90 hover:border-slate-500 bg-slate-100 shadow-sm cursor-zoom-in focus:outline-none transition-colors"
                 aria-label="Phóng to ảnh hội thảo 3"
               >
                 <div class="w-full h-full min-h-[82px] sm:min-h-[135px] aspect-[4/3] overflow-hidden">
@@ -888,7 +1075,7 @@
 
               <button
                 type="button"
-                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-slate-200/90 hover:border-slate-500 bg-slate-100 shadow-sm cursor-zoom-in focus:outline-none transition-colors"
                 aria-label="Phóng to ảnh hội thảo 4"
               >
                 <div class="w-full h-full min-h-[82px] sm:min-h-[135px] aspect-[4/3] overflow-hidden">
@@ -903,7 +1090,7 @@
 
               <button
                 type="button"
-                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-white/15 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+                class="event-open-btn col-span-4 group rounded-lg sm:rounded-xl overflow-hidden border border-slate-200/90 hover:border-slate-500 bg-slate-100 shadow-sm cursor-zoom-in focus:outline-none transition-colors"
                 aria-label="Phóng to ảnh hội thảo 5"
               >
                 <div class="w-full h-full min-h-[82px] sm:min-h-[135px] aspect-[4/3] overflow-hidden">
@@ -919,11 +1106,11 @@
 
             <div class="pt-1 sm:pt-2 px-0.5">
               <h3
-                class="font-display font-extrabold text-xs sm:text-xl md:text-2xl uppercase tracking-wide text-amber-300 leading-tight"
+                class="font-display font-bold text-xs sm:text-xl md:text-2xl uppercase tracking-wide text-slate-900 leading-tight"
               >
 
               </h3>
-              <p class="text-[10px] sm:text-sm uppercase tracking-[0.16em] text-amber-100/85 mt-0.5">
+              <p class="text-[10px] sm:text-sm uppercase tracking-[0.16em] text-slate-600 mt-0.5">
 
               </p>
             </div>
@@ -932,7 +1119,7 @@
           <div class="col-span-4 flex">
             <button
               type="button"
-              class="event-open-btn w-full h-full group rounded-xl sm:rounded-2xl overflow-hidden border border-amber-400/35 hover:border-amber-300/80 bg-black/50 cursor-zoom-in focus:outline-none"
+              class="event-open-btn w-full h-full group rounded-xl sm:rounded-2xl overflow-hidden border border-slate-300/90 hover:border-slate-600 bg-slate-100 shadow-md cursor-zoom-in focus:outline-none transition-colors"
               aria-label="Phóng to ảnh MC hội thảo"
             >
               <div class="w-full h-full min-h-[210px] sm:min-h-[340px] aspect-[2/3] overflow-hidden">
@@ -953,28 +1140,28 @@
   <!-- Khung xem phóng to ảnh sự kiện (có nút chuyển ảnh Trước / Sau) -->
   <div
     id="event-lightbox"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-3 sm:p-6 backdrop-blur-sm"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 p-3 sm:p-6 backdrop-blur-md"
     role="dialog"
     aria-modal="true"
     aria-label="Xem ảnh sự kiện phóng to"
   >
     <div class="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center justify-center">
       <div class="w-full flex items-center justify-between mb-2.5">
-        <span id="event-lightbox-counter" class="text-xs sm:text-sm text-amber-300 font-medium"></span>
+        <span id="event-lightbox-counter" class="text-xs sm:text-sm text-slate-100 font-medium"></span>
         <button
           id="event-lightbox-close"
           type="button"
-          class="rounded-full bg-white/15 hover:bg-white/25 text-white px-4 py-1.5 text-xs sm:text-sm font-semibold border border-white/20 transition-colors"
+          class="rounded-full bg-white/90 hover:bg-white text-slate-900 px-4 py-1.5 text-xs sm:text-sm font-semibold border border-slate-200 shadow-sm transition-colors"
         >
           Đóng ✕
         </button>
       </div>
 
-      <div class="relative w-full overflow-hidden rounded-2xl bg-zinc-950/95 border border-amber-400/35 p-2 sm:p-4 flex items-center justify-center">
+      <div class="relative w-full overflow-hidden rounded-2xl bg-slate-900/95 border border-slate-300/30 shadow-2xl p-2 sm:p-4 flex items-center justify-center">
         <button
           id="event-lightbox-prev"
           type="button"
-          class="absolute left-2 sm:left-4 z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/70 hover:bg-amber-400 hover:text-zinc-950 text-white border border-amber-400/40 flex items-center justify-center transition-colors"
+          class="absolute left-2 sm:left-4 z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white hover:text-slate-950 text-white border border-white/30 flex items-center justify-center transition-colors"
           aria-label="Ảnh trước"
         >
           ‹
@@ -990,7 +1177,7 @@
         <button
           id="event-lightbox-next"
           type="button"
-          class="absolute right-2 sm:right-4 z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/70 hover:bg-amber-400 hover:text-zinc-950 text-white border border-amber-400/40 flex items-center justify-center transition-colors"
+          class="absolute right-2 sm:right-4 z-10 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white hover:text-slate-950 text-white border border-white/30 flex items-center justify-center transition-colors"
           aria-label="Ảnh tiếp theo"
         >
           ›
@@ -1065,19 +1252,19 @@
   id="work"
  style="
           background:
-            radial-gradient(ellipse at 25% 22%, rgba(255, 255, 255, 0.9), transparent 52%),
+            radial-gradient(ellipse at 25% 22%, rgba(255, 255, 255, 0.94), transparent 52%),
             radial-gradient(ellipse at 78% 68%, rgba(203, 213, 225, 0.55), transparent 52%),
-            linear-gradient(175deg, #f1f5f9 0%, #e2e8f0 60%, #cbd5e1 100%);
+            linear-gradient(175deg, #f6f8fb 0%, #e7edf4 60%, #d5dfe9 100%);
         "
-        class="relative py-16 sm:py-24 overflow-hidden text-zinc-900"
+        class="relative py-16 sm:py-24 overflow-hidden text-slate-900"
       >
         <!-- Quầng sáng bạc mềm đồng bộ -->
         <div
-          class="absolute -bottom-16 left-10 w-64 h-64 bg-white/75 rounded-full blur-3xl pointer-events-none"
+          class="absolute -bottom-16 left-10 w-64 h-64 bg-white/80 rounded-full blur-3xl pointer-events-none"
           aria-hidden="true"
         ></div>
         <div
-          class="absolute top-1/3 right-10 w-72 h-72 bg-slate-300/60 rounded-full blur-3xl pointer-events-none"
+          class="absolute top-1/3 right-10 w-72 h-72 bg-slate-300/50 rounded-full blur-3xl pointer-events-none"
           aria-hidden="true"
         ></div>
 
@@ -1087,16 +1274,16 @@
           aria-hidden="true"
         >
           <div
-            class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-300/60 via-white/30 to-transparent"
+            class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-300/50 via-white/40 to-transparent"
           ></div>
           <div
             class="absolute -left-10 -right-10 bottom-6 h-[2px] -rotate-2 bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_0_14px_rgba(148,163,184,0.65)]"
           ></div>
           <div
-            class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-slate-400/75 to-transparent shadow-[0_0_10px_rgba(100,116,139,0.45)]"
+            class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-slate-400/70 to-transparent shadow-[0_0_10px_rgba(100,116,139,0.4)]"
           ></div>
           <div
-            class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-white/80 to-transparent"
+            class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-white/90 to-transparent"
           ></div>
         </div>
 
@@ -1105,13 +1292,12 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 md:mb-12">
       <div>
         <p
-          class="reveal text-xs font-semibold text-amber-300 tracking-[0.2em] uppercase mb-2"
+          class="reveal text-xs font-semibold text-slate-600 tracking-[0.2em] uppercase mb-2"
         >
           Hồ sơ sự kiện
         </p>
         <h2
-  style="font-family: 'Times New Roman', Times, serif;"
-  class="reveal d1 font-extrabold text-3xl sm:text-4xl md:text-5xl uppercase tracking-wide bg-gradient-to-r from-amber-100 via-amber-300 to-orange-400 bg-clip-text text-transparent"
+  class="reveal d1 font-display font-bold text-3xl sm:text-4xl md:text-5xl uppercase tracking-wide bg-gradient-to-r from-slate-950 via-slate-700 to-slate-500 bg-clip-text text-transparent leading-[1.2] pb-0.5"
 >
   Sự kiện tiêu biểu
 </h2>
@@ -1119,42 +1305,42 @@
     </div>
 
     <!-- Khối danh sách CÁC CHƯƠNG TRÌNH ĐÃ DẪN -->
-    <div class="reveal d1 rounded-2xl bg-black/30 border border-orange-400/25 p-5 sm:p-7 mb-10 md:mb-12 backdrop-blur-sm">
-      <h3 class="font-display font-bold text-lg sm:text-xl md:text-2xl uppercase tracking-wider text-amber-300 flex items-center gap-2.5 mb-4">
-        <span class="text-orange-400">◆</span>
+    <div class="reveal d1 rounded-2xl bg-white/80 border border-white/95 ring-1 ring-slate-300/75 p-5 sm:p-7 mb-10 md:mb-12 backdrop-blur-md shadow-[0_16px_40px_rgba(15,23,42,0.07)]">
+      <h3 class="font-display font-bold text-lg sm:text-xl md:text-2xl uppercase tracking-wider text-slate-900 flex items-center gap-2.5 mb-4">
+        <span class="text-slate-500">◆</span>
         <span>CÁC CHƯƠNG TRÌNH ĐÃ DẪN:</span>
       </h3>
-      <ul class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm md:text-base text-amber-50/95 leading-relaxed">
-        <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
-          <span class="text-orange-400 font-bold shrink-0">•</span>
+      <ul class="grid sm:grid-cols-2 gap-3 text-[13px] sm:text-sm md:text-base text-slate-800 leading-relaxed">
+        <li class="flex items-start gap-2.5 rounded-xl bg-gradient-to-r from-white/95 to-slate-100/85 border border-slate-200/90 px-3.5 py-2.5 shadow-[0_2px_10px_rgba(148,163,184,0.12)]">
+          <span class="text-slate-500 font-bold shrink-0">•</span>
           <span>Year End Party — MỘC FnB</span>
         </li>
-        <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
-          <span class="text-orange-400 font-bold shrink-0">•</span>
+        <li class="flex items-start gap-2.5 rounded-xl bg-gradient-to-r from-white/95 to-slate-100/85 border border-slate-200/90 px-3.5 py-2.5 shadow-[0_2px_10px_rgba(148,163,184,0.12)]">
+          <span class="text-slate-500 font-bold shrink-0">•</span>
           <span>Sự kiện “Ngày của Mẹ” — Hùng Vương Plaza</span>
         </li>
-        <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
-          <span class="text-orange-400 font-bold shrink-0">•</span>
+        <li class="flex items-start gap-2.5 rounded-xl bg-gradient-to-r from-white/95 to-slate-100/85 border border-slate-200/90 px-3.5 py-2.5 shadow-[0_2px_10px_rgba(148,163,184,0.12)]">
+          <span class="text-slate-500 font-bold shrink-0">•</span>
           <span>Sự kiện ra mắt sản phẩm mới — Panasonic</span>
         </li>
-        <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
-          <span class="text-orange-400 font-bold shrink-0">•</span>
+        <li class="flex items-start gap-2.5 rounded-xl bg-gradient-to-r from-white/95 to-slate-100/85 border border-slate-200/90 px-3.5 py-2.5 shadow-[0_2px_10px_rgba(148,163,184,0.12)]">
+          <span class="text-slate-500 font-bold shrink-0">•</span>
           <span>Year End Party — Alien</span>
         </li>
-        <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
-          <span class="text-orange-400 font-bold shrink-0">•</span>
+        <li class="flex items-start gap-2.5 rounded-xl bg-gradient-to-r from-white/95 to-slate-100/85 border border-slate-200/90 px-3.5 py-2.5 shadow-[0_2px_10px_rgba(148,163,184,0.12)]">
+          <span class="text-slate-500 font-bold shrink-0">•</span>
           <span>Sự kiện ra mắt sản phẩm mới — AHC</span>
         </li>
-        <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
-          <span class="text-orange-400 font-bold shrink-0">•</span>
+        <li class="flex items-start gap-2.5 rounded-xl bg-gradient-to-r from-white/95 to-slate-100/85 border border-slate-200/90 px-3.5 py-2.5 shadow-[0_2px_10px_rgba(148,163,184,0.12)]">
+          <span class="text-slate-500 font-bold shrink-0">•</span>
           <span>Sự kiện Tết 2024 — Hùng Vương Plaza</span>
         </li>
-        <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
-          <span class="text-orange-400 font-bold shrink-0">•</span>
+        <li class="flex items-start gap-2.5 rounded-xl bg-gradient-to-r from-white/95 to-slate-100/85 border border-slate-200/90 px-3.5 py-2.5 shadow-[0_2px_10px_rgba(148,163,184,0.12)]">
+          <span class="text-slate-500 font-bold shrink-0">•</span>
           <span>Ngân hàng Quốc Tế (VIB) — Concert Anh Trai "Say Hi" (Mùa 1)</span>
         </li>
-        <li class="flex items-start gap-2.5 rounded-xl bg-black/25 border border-orange-400/15 px-3.5 py-2.5">
-          <span class="text-orange-400 font-bold shrink-0">•</span>
+        <li class="flex items-start gap-2.5 rounded-xl bg-gradient-to-r from-white/95 to-slate-100/85 border border-slate-200/90 px-3.5 py-2.5 shadow-[0_2px_10px_rgba(148,163,184,0.12)]">
+          <span class="text-slate-500 font-bold shrink-0">•</span>
           <span>Year End Party — SKAM Fashion</span>
         </li>
       </ul>
@@ -1163,9 +1349,9 @@
     <!-- Lưới ảnh sự kiện đồng đều chiều cao -->
     <div class="grid grid-cols-2 gap-4 sm:gap-6">
   <article
-    class="card-h reveal d1 group rounded-2xl overflow-hidden bg-black/35 border border-orange-400/25 hover:border-amber-400/70 transition-colors backdrop-blur-sm"
+    class="card-h reveal d1 group rounded-2xl overflow-hidden bg-white/85 border border-white/95 ring-1 ring-slate-300/80 hover:ring-slate-500 transition-all backdrop-blur-sm shadow-[0_14px_32px_rgba(15,23,42,0.08)]"
   >
-    <div class="pf w-full aspect-[4/3] overflow-hidden bg-black/40">
+    <div class="pf w-full aspect-[4/3] overflow-hidden bg-slate-100">
       <!-- SỬA: Đổi sang tên file ảnh thực tế trong thư mục images/ nếu có -->
       <img
         src="images/av1 (1).jpg"
@@ -1177,9 +1363,9 @@
   </article>
 
   <article
-    class="card-h reveal d2 group rounded-2xl overflow-hidden bg-black/35 border border-orange-400/25 hover:border-amber-400/70 transition-colors backdrop-blur-sm"
+    class="card-h reveal d2 group rounded-2xl overflow-hidden bg-white/85 border border-white/95 ring-1 ring-slate-300/80 hover:ring-slate-500 transition-all backdrop-blur-sm shadow-[0_14px_32px_rgba(15,23,42,0.08)]"
   >
-    <div class="pf w-full aspect-[4/3] overflow-hidden bg-black/40">
+    <div class="pf w-full aspect-[4/3] overflow-hidden bg-slate-100">
       <!-- SỬA: Đổi sang tên file ảnh thực tế trong thư mục images/ nếu có -->
       <img
         src="images/av1 (2).JPG"
@@ -1191,9 +1377,9 @@
   </article>
 
   <article
-    class="card-h reveal d3 group rounded-2xl overflow-hidden bg-black/35 border border-orange-400/25 hover:border-amber-400/70 transition-colors backdrop-blur-sm"
+    class="card-h reveal d3 group rounded-2xl overflow-hidden bg-white/85 border border-white/95 ring-1 ring-slate-300/80 hover:ring-slate-500 transition-all backdrop-blur-sm shadow-[0_14px_32px_rgba(15,23,42,0.08)]"
   >
-    <div class="pf w-full aspect-[4/3] overflow-hidden bg-black/40">
+    <div class="pf w-full aspect-[4/3] overflow-hidden bg-slate-100">
       <!-- SỬA: Đổi sang tên file ảnh thực tế trong thư mục images/ nếu có -->
       <img
         src="images/av1 (3).JPG"
@@ -1205,9 +1391,9 @@
   </article>
 
   <article
-    class="card-h reveal d4 group rounded-2xl overflow-hidden bg-black/35 border border-orange-400/25 hover:border-amber-400/70 transition-colors backdrop-blur-sm"
+    class="card-h reveal d4 group rounded-2xl overflow-hidden bg-white/85 border border-white/95 ring-1 ring-slate-300/80 hover:ring-slate-500 transition-all backdrop-blur-sm shadow-[0_14px_32px_rgba(15,23,42,0.08)]"
   >
-    <div class="pf w-full aspect-[4/3] overflow-hidden bg-black/40">
+    <div class="pf w-full aspect-[4/3] overflow-hidden bg-slate-100">
       <!-- SỬA: Đổi sang tên file ảnh thực tế trong thư mục images/ nếu có -->
       <img
         src="images/av1 (4).jpg"
@@ -1218,9 +1404,184 @@
     </div>
   </article>
 </div>
-      </article>
+
+    <!-- Khối Clip sự kiện tỉ lệ dọc 9:16 tự động phát khi lướt tới -->
+    <div
+      class="reveal d2 mt-6 sm:mt-8 rounded-2xl sm:rounded-3xl bg-white/80 border border-white/95 ring-1 ring-slate-300/80 p-4 sm:p-6 md:p-8 backdrop-blur-md shadow-[0_18px_45px_rgba(15,23,42,0.08)]"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+        <!-- Cột thông tin & điều khiển -->
+        <div class="md:col-span-6 lg:col-span-7 flex flex-col items-start text-left space-y-3 sm:space-y-4">
+          <p class="text-[11px] sm:text-xs font-semibold text-slate-500 tracking-[0.2em] uppercase">
+            Video Highlight • 
+          </p>
+          <h3 class="font-display font-bold text-xl sm:text-2xl md:text-3xl text-slate-900 leading-snug">
+            Clip dẫn chương trình tiêu biểu
+          </h3>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button
+              type="button"
+              id="event-video-mute-btn"
+              class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-slate-900 via-slate-800 to-slate-700 text-white text-[11px] sm:text-xs font-semibold border border-slate-500/30 shadow-sm hover:brightness-110 transition-all"
+              aria-label="Bật hoặc tắt âm thanh clip"
+            >
+              <span id="event-video-mute-label">Bật âm thanh</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cột khung video dọc 9:16 -->
+        <div class="md:col-span-6 lg:col-span-5 flex justify-center">
+          <div
+            class="relative w-full max-w-[280px] sm:max-w-[320px] md:max-w-[340px] aspect-[9/16] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-950 border-2 border-white/95 ring-1 ring-slate-300/90 shadow-[0_20px_48px_rgba(15,23,42,0.16)]"
+          >
+            <!-- SỬA: Đặt file clip MP4 dọc (9:16) của bạn vào thư mục images/ với tên clip-su-kien.mp4 (hoặc đổi lại tên file ở thẻ source bên dưới) -->
+            <video
+              id="featured-event-video"
+              class="event-autoplay-video w-full h-full object-cover"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              controls
+              poster="images/dsk2.jpg"
+            >
+              <source src="images/clipsk.mp4" type="video/mp4" />
+              Trình duyệt của bạn không hỗ trợ phát video MP4.
+            </video>
+
+            <!-- Giao diện chờ khi chưa có file MP4 trong thư mục images/ -->
+            <div
+              id="event-video-fallback"
+              class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-5 bg-slate-950/65 backdrop-blur-[2px] text-white pointer-events-none"
+            >
+              <div class="w-12 h-12 rounded-full bg-white/15 border border-white/35 flex items-center justify-center mb-3 shadow-lg">
+                <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+              <p class="font-display font-bold text-sm sm:text-base text-white">
+                Clip dọc 9:16
+              </p>
+              <p class="text-[11px] sm:text-xs text-slate-200 mt-1.5 leading-relaxed">
+                Thêm file <code class="px-1.5 py-0.5 rounded bg-white/15 text-white font-mono text-[10px]">images/clipsk.mp4</code> vào thư mục dự án để tự động phát khi lướt tới.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
+
+   <!-- Nút Xem thêm clip (gắn link Google Drive công khai) -->
+<div class="reveal d3 mt-6 sm:mt-8 flex justify-center">
+  <!-- [SỬA] Thay đường dẫn Google Drive công khai của bạn vào thuộc tính href bên dưới -->
+  <a
+    href="https://drive.google.com/drive/folders/1c0Ksp_ozR98bXhEVejEtONrBpbLSzekr?usp=sharing"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="shimmer inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-slate-900 via-slate-800 to-slate-700 text-white font-semibold text-xs sm:text-sm tracking-wide border border-white/40 ring-1 ring-slate-300/80 shadow-[0_12px_30px_rgba(15,23,42,0.16)] hover:brightness-110 hover:-translate-y-0.5 transition-all"
+  >
+    <svg
+      class="w-4 h-4 text-slate-200 shrink-0"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"
+      />
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+      />
+    </svg>
+    <span>Xem thêm clip</span>
+    <svg
+      class="w-3.5 h-3.5 text-slate-300 shrink-0"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M14 5l7 7m0 0l-7 7m7-7H3"
+      />
+    </svg>
+  </a>
+</div>
+
+    <script>
+      (function () {
+        const videos = Array.from(document.querySelectorAll(".event-autoplay-video"));
+        if (!videos.length) return;
+
+        const mainVideo = document.getElementById("featured-event-video");
+        const muteBtn = document.getElementById("event-video-mute-btn");
+        const muteLabel = document.getElementById("event-video-mute-label");
+        const fallbackEl = document.getElementById("event-video-fallback");
+
+        function updateMuteButton() {
+          if (!mainVideo || !muteLabel) return;
+          muteLabel.textContent = mainVideo.muted ? "Bật âm thanh" : "Tắt âm thanh";
+        }
+
+        if (mainVideo) {
+          const sourceEl = mainVideo.querySelector("source");
+          mainVideo.addEventListener("loadeddata", () => {
+            if (fallbackEl) fallbackEl.classList.add("hidden");
+          });
+          if (sourceEl) {
+            sourceEl.addEventListener("error", () => {
+              if (fallbackEl) fallbackEl.classList.remove("hidden");
+            });
+          }
+          mainVideo.addEventListener("volumechange", updateMuteButton);
+        }
+
+        if (muteBtn && mainVideo) {
+          muteBtn.addEventListener("click", () => {
+            mainVideo.muted = !mainVideo.muted;
+            if (!mainVideo.muted && mainVideo.paused) {
+              mainVideo.play().catch(() => {});
+            }
+            updateMuteButton();
+          });
+        }
+
+        if ("IntersectionObserver" in window) {
+          const videoObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                const video = entry.target;
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+                  video.play().catch(() => {
+                    video.muted = true;
+                    updateMuteButton();
+                    video.play().catch(() => {});
+                  });
+                } else {
+                  video.pause();
+                }
+              });
+            },
+            { threshold: [0, 0.35, 0.7] }
+          );
+
+          videos.forEach((video) => videoObserver.observe(video));
+        }
+      })();
+    </script>
+    </div>
 </section>
 
       <!-- ═══ CONTACT / BOOKING ═══ -->
@@ -1228,19 +1589,19 @@
   id="contact"
   style="
           background:
-            radial-gradient(ellipse at 25% 22%, rgba(255, 255, 255, 0.9), transparent 52%),
+            radial-gradient(ellipse at 25% 22%, rgba(255, 255, 255, 0.96), transparent 52%),
             radial-gradient(ellipse at 78% 68%, rgba(203, 213, 225, 0.55), transparent 52%),
-            linear-gradient(175deg, #f1f5f9 0%, #e2e8f0 60%, #cbd5e1 100%);
+            linear-gradient(175deg, #fafbfd 0%, #eaeff5 60%, #d8e1ec 100%);
         "
-        class="relative py-16 sm:py-24 overflow-hidden text-zinc-900"
+        class="relative py-16 sm:py-24 overflow-hidden text-slate-900"
       >
         <!-- Quầng sáng bạc mềm đồng bộ -->
         <div
-          class="absolute -bottom-16 left-10 w-64 h-64 bg-white/75 rounded-full blur-3xl pointer-events-none"
+          class="absolute -bottom-16 left-10 w-64 h-64 bg-white/80 rounded-full blur-3xl pointer-events-none"
           aria-hidden="true"
         ></div>
         <div
-          class="absolute top-1/3 right-10 w-72 h-72 bg-slate-300/60 rounded-full blur-3xl pointer-events-none"
+          class="absolute top-1/3 right-10 w-72 h-72 bg-slate-300/50 rounded-full blur-3xl pointer-events-none"
           aria-hidden="true"
         ></div>
 
@@ -1250,16 +1611,16 @@
           aria-hidden="true"
         >
           <div
-            class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-300/60 via-white/30 to-transparent"
+            class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-300/50 via-white/40 to-transparent"
           ></div>
           <div
             class="absolute -left-10 -right-10 bottom-6 h-[2px] -rotate-2 bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_0_14px_rgba(148,163,184,0.65)]"
           ></div>
           <div
-            class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-slate-400/75 to-transparent shadow-[0_0_10px_rgba(100,116,139,0.45)]"
+            class="absolute -left-10 -right-10 bottom-3 h-[1.5px] rotate-1 bg-gradient-to-r from-transparent via-slate-400/70 to-transparent shadow-[0_0_10px_rgba(100,116,139,0.4)]"
           ></div>
           <div
-            class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-white/80 to-transparent"
+            class="absolute -left-10 -right-10 bottom-9 h-[1px] -rotate-1 bg-gradient-to-r from-transparent via-white/90 to-transparent"
           ></div>
         </div>
 
@@ -1275,7 +1636,7 @@
       <div class="reveal d1 col-span-5 md:col-span-5 flex flex-col">
         <div class="w-full max-w-xs sm:max-w-sm mx-auto">
           <div
-            class="rounded-2xl md:rounded-3xl overflow-hidden border border-orange-400/45 md:border-2 shadow-[0_14px_35px_rgba(0,0,0,0.65)] bg-black/30 aspect-[3/4]"
+            class="rounded-2xl md:rounded-3xl overflow-hidden border-2 border-white/95 ring-1 ring-slate-300/85 shadow-[0_18px_42px_rgba(15,23,42,0.12)] bg-white/80 aspect-[3/4]"
           >
             <!-- SỬA: Đổi tên file ảnh MC nếu bạn dùng ảnh khác trong thư mục images/ -->
             <img
@@ -1286,9 +1647,9 @@
             />
           </div>
           <div
-            class="mt-2.5 sm:mt-3 text-center bg-black/35 border border-orange-400/30 rounded-xl py-1.5 sm:py-2 px-3 backdrop-blur-sm"
+            class="mt-2.5 sm:mt-3 text-center bg-gradient-to-r from-white/95 via-slate-100/90 to-white/95 border border-white ring-1 ring-slate-300/80 rounded-xl py-1.5 sm:py-2 px-3 backdrop-blur-sm shadow-sm"
           >
-            <span class="font-display font-bold text-amber-300 uppercase tracking-wider text-xs sm:text-sm">
+            <span class="font-display font-bold text-slate-900 uppercase tracking-wider text-xs sm:text-sm">
               MC Tuyết Ngân
             </span>
           </div>
@@ -1297,14 +1658,14 @@
 
       <!-- CỘT PHẢI: THÔNG ĐIỆP CHẠY CHỮ LẶP LẠI -->
       <div class="reveal d2 col-span-7 md:col-span-7 flex flex-col justify-center">
-        <div class="rounded-2xl sm:rounded-3xl bg-black/35 border border-orange-400/30 p-4 sm:p-8 md:p-10 backdrop-blur-sm shadow-[0_16px_40px_rgba(0,0,0,0.45)]">
+        <div class="rounded-2xl sm:rounded-3xl bg-white/80 border border-white/95 ring-1 ring-slate-300/80 p-4 sm:p-8 md:p-10 backdrop-blur-md shadow-[0_18px_44px_rgba(15,23,42,0.09)]">
 
           <blockquote
-            class="font-display font-bold text-sm sm:text-2xl md:text-3xl text-amber-100 leading-snug sm:leading-relaxed min-h-[5.5rem] sm:min-h-[8rem] md:min-h-[9.5rem]"
+            class="font-body italic font-medium text-sm sm:text-xl md:text-2xl text-slate-800 leading-relaxed sm:leading-relaxed min-h-[5.5rem] sm:min-h-[8rem] md:min-h-[9.5rem]"
           >
             <span id="mc-typewriter-text"></span><span
               aria-hidden="true"
-              class="inline-block w-[2px] sm:w-[3px] h-[1em] align-middle ml-0.5 bg-amber-300 animate-pulse"
+              class="inline-block w-[2px] sm:w-[3px] h-[1em] align-middle ml-0.5 bg-slate-600 animate-pulse"
             ></span>
           </blockquote>
 
@@ -1399,8 +1760,8 @@
               .forEach((el) => io.observe(el));
 
             // year
-            document.getElementById("yr").textContent =
-              new Date().getFullYear();
+            const yrEl = document.getElementById("yr");
+            if (yrEl) yrEl.textContent = new Date().getFullYear();
           },
 
           updateSection() {
